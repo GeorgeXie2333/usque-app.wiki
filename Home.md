@@ -2,85 +2,85 @@
 
 **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN)
 
-Usque is an unofficial Cloudflare WARP client for **Windows, Android and Android TV**.
-Its Rust MASQUE engine provides a system VPN, SOCKS5 and HTTP proxy through a
-native Flutter interface. This Wiki helps you install Usque, make your first
-connection and choose an optional chain exit.
+Usque is an unofficial Cloudflare WARP client for **Windows, Linux, Android and
+Android TV**. It combines system VPN/TUN, SOCKS5 and HTTP outputs in a native
+Flutter interface powered by a Rust MASQUE engine.
 
-This guide describes **v0.2.8**. Download packages from
-[GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases), and check
-the release notes for your installed version. The product instructions linked
-below use the v0.2.8 tag; development documentation may describe newer behavior.
+These guides describe the **v0.3.3 official release**. Download verified packages
+from [that release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3).
+Product references below are pinned to its tag. Development-branch features,
+including local connection scenes and live custom-rule application, are outside
+these guides. Check your installed version before following instructions.
 
 ## Start here
 
-| Your device | Minimum system | Package to choose |
+| Device | Minimum system | Package |
 | --- | --- | --- |
-| Windows | Windows 10 22H2, build 19045 | x64-v2 or ARM64 installer EXE |
-| Android / Android TV | Android 8.0, API 26 | arm64-v8a, x86_64 or armeabi-v7a APK; universal APK if you do not know the ABI |
+| Windows | Windows 10 2004, build 19041; x86-64-v2 CPU for x64 | Native x64-v2 or ARM64 EXE; MSI is reserved for in-app updates |
+| Linux | Ubuntu 22.04+, Debian 12+, supported Fedora; systemd | Generic amd64 or arm64, in AppImage, deb or rpm format |
+| Android / Android TV | Android 8.0, API 26 | arm64-v8a, x86_64 or armeabi-v7a APK; universal APK if the ABI is unknown |
 
-1. Download a matching official package and follow
-   [Installation and removal](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md).
-   Check its SHA-256 and signer against the release information before installing.
-2. Open Usque, complete the first-run permissions and terms steps, and register a
-   Consumer WARP account. A WARP License Key is optional. New WARP Secret imports
-   are not supported.
-3. Under **VPN and local proxies**, choose how your applications should connect.
-   VPN, SOCKS5 and HTTP are enabled by default; Windows system proxy is off.
-4. Connect from Home. Android requests VPN consent the first time VPN is enabled;
-   using only SOCKS5/HTTP does not require VPN consent.
+1. Choose an official package and verify its hash and signing identity before
+   installing. Linux also requires its signed manifest check.
+2. Complete setup and register a Consumer WARP account. A WARP License Key is
+   optional; new WARP Secret imports are not supported.
+3. Open **Proxy**, choose the VPN/TUN or local proxy outputs, then connect from
+   Home. A connected WARP session, an enabled output and an application using
+   that output are three separate things.
 
-| Connection option | What to do |
-| --- | --- |
-| VPN | Route system traffic through Usque, subject to direct rules and Android per-app settings. |
-| SOCKS5 | Point a compatible app at `127.0.0.1:1080` by default; use remote DNS. |
-| HTTP proxy | Point a compatible app at `127.0.0.1:8080` by default; HTTPS uses CONNECT. |
-| Windows system proxy | Enable HTTP output first, then enable the Windows system proxy option for applications that honor it. |
+Follow [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start)
+for the controls, defaults and a connection check. For installation, upgrades
+and removal, see [the v0.3.3 installation guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md).
 
-These outputs share one connection. A proxy-only setup covers applications that
-use that proxy and does not provide a system-wide VPN Kill Switch.
-
-## Connect to Proton VPN through WARP
-
-**[Tutorial: Proton VPN with WireGuard over MASQUE](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE)**
-
-Use WARP as the transport to a Proton VPN WireGuard server, with Proton VPN as
-the final exit. The tutorial covers downloading your configuration, importing it
-under **Proxy → Chain proxy → WireGuard**, applying it, checking the exit and
-troubleshooting. Usque manages both legs of the connection.
+## Choose an optional chain exit
 
 ```text
-Application → WARP / MASQUE → Proton VPN / WireGuard → Internet
+Application → WARP / MASQUE → selected chain exit → Internet
 ```
+
+Open **Proxy → Chain proxy** for OpenVPN, WireGuard, WARP via WireGuard,
+Proton VPN, VPN Gate, HTTP or SOCKS5. The chain is off by default. Saving a
+configuration or browsing a source does not establish a connection; select,
+apply and check **Current connection**. Explicit direct rules still apply.
+
+For Proton VPN, choose the guide matching your workflow:
+
+- [Native Proton VPN (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN):
+  guest/account preparation, manual verification and server selection. Live
+  authentication and complete native-tunnel validation remain limited.
+- [Import a Proton WireGuard configuration](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE):
+  download your own `.conf`, import it under **WireGuard**, then select and apply.
+
+Neither WireGuard path supports experimental L4. See
+[the chain reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)
+for other exits and their DNS and traffic limits.
 
 ## Find a guide
 
 | Task | Guide |
 | --- | --- |
-| Install, verify, update, uninstall or recover | [Installation and removal](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md) |
-| Select an OpenVPN, WireGuard, WARP via WireGuard or VPN Gate exit | [Chain proxy](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/CHAIN_PROXY.md) |
-| Generate or import a WARP WireGuard exit configuration | [WARP via WireGuard](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/WARP_WIREGUARD.md) |
-| Choose DNS for country-based direct rules | [Direct DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/encrypted-direct-dns.md) |
-| Diagnose a connection and read the results | [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/network-doctor.md) |
-| Resolve installation, service or permission problems | [Troubleshooting](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md#troubleshooting) |
-| Understand experimental L4 mode and its limits | [L4 proxy](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/L4_PROXY.md) |
-| Find technical references and development instructions | [Documentation index](https://github.com/GeorgeXie2333/usque-app/blob/main/docs/README.md) |
+| Make your first connection or use a local proxy | [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) |
+| Install Linux, unlock the keyring or set up its service | [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup) |
+| Choose direct, blocked or tunneled destinations; configure DNS | [Routing and DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS) |
+| Investigate a connection, upgrade or recovery problem | [Troubleshooting and upgrades](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades) |
+| Generate or import a WARP WireGuard exit | [WARP via WireGuard](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/WARP_WIREGUARD.md) |
+| Understand TCP-only experimental L4 | [L4 reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/L4_PROXY.md) |
+| Find technical references | [v0.3.3 documentation index](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/README.md) |
 
-Explicit direct rules continue to apply when a chain exit is enabled. Country-based
-direct rules use system DNS by default; the Direct DNS guide explains the available
-encrypted alternatives. On Android, blocking traffic after the VPN process ends
-requires system **Always-on VPN** and **Block connections without VPN**; see
-[Android setup](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md#android-and-android-tv).
+## Protection and help
 
-## Help and contributions
+Proxy-only operation covers applications configured to use the proxy and does
+not provide a system-wide VPN Kill Switch. On Android, blocking after the VPN
+process ends requires both system **Always-on VPN** and **Block connections
+without VPN**. See [Android setup](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv).
 
-- For an ordinary bug, search [existing Issues](https://github.com/GeorgeXie2333/usque-app/issues)
-  before opening a report. Include the version, platform, output mode and sanitized
-  error message. Never attach a real VPN configuration or raw diagnostic bundle.
-- For a suspected credential exposure, traffic leak or other vulnerability, use
-  the private reporting process in the [security policy](https://github.com/GeorgeXie2333/usque-app/blob/main/SECURITY.md).
-- For code or documentation changes, read [Contributing](https://github.com/GeorgeXie2333/usque-app/blob/main/CONTRIBUTING.md).
+For ordinary bugs, search [Issues](https://github.com/GeorgeXie2333/usque-app/issues)
+and provide the version, platform, output mode and sanitized error. Never post
+private keys, real VPN configurations or raw diagnostic bundles. Report
+suspected leaks, credential exposure or vulnerabilities privately under the
+[security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md).
+Contributors should follow the [current contribution rules](https://github.com/GeorgeXie2333/usque-app/blob/main/CONTRIBUTING.md).
 
-Usque is an independent project and is not affiliated with or endorsed by Cloudflare
-or Proton. A successful connection check is not proof of leak protection or improved
-performance. macOS is not built or released; iOS is outside this release's scope.
+Usque is independent of Cloudflare and Proton. A successful connection check
+does not prove leak protection or better performance. macOS is not built or
+released, and this release has no iOS app.

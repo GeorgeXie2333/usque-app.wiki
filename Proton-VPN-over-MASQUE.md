@@ -1,11 +1,15 @@
-# Proton VPN with WireGuard over MASQUE
+# Import a Proton VPN WireGuard configuration over MASQUE
 
 [Wiki Home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)
 
 Use Usque's chain proxy to reach a Proton VPN WireGuard server through Cloudflare
-WARP. This tutorial describes **Usque v0.2.8 on Windows, Android and Android TV**.
+WARP. This tutorial describes **Usque v0.3.3 official release on Windows, Linux, Android and Android TV**.
 It follows the released interface and implementation; it is not a report of a
 live Proton VPN connection or a leak test.
+
+This is the **manual WireGuard file-import workflow**. For guest/account setup
+inside Usque, use [Native Proton VPN (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN).
+Linux users should first follow [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup).
 
 ## 1. Understand the connection and prepare
 
@@ -29,8 +33,8 @@ apply. VPN, SOCKS5 and HTTP share the exit, but HTTP CONNECT still only carries 
 
 Prepare:
 
-- An [official Usque package](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.2.8),
-  verified using the [installation guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md),
+- An [official Usque package](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3),
+  verified using the [installation guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md),
   with a registered WARP account. Confirm ordinary WARP connectivity first.
 - A Proton VPN account that can generate a WireGuard configuration for your chosen
   server. Available servers and options depend on your account.
@@ -62,7 +66,7 @@ authenticates with its keys; this flow does not ask for your Proton account pass
 or OpenVPN username/password. Use your own downloaded file, not somebody else's example.
 
 Proton may update its account interface; its official guide is authoritative for
-the download process. Usque's next steps are specific to the v0.2.8 interface.
+the download process. Usque's next steps are specific to the v0.3.3 interface.
 
 ## 3. Import into Usque
 
@@ -112,9 +116,10 @@ remove unfamiliar settings just to make the check pass.
 5. If you were disconnected, go back to Home and connect. Applying while disconnected
    saves the selection and leaves the connection stopped.
 
-Under **VPN and local proxies**, keep VPN enabled for system traffic, or enable
-SOCKS5/HTTP and configure your intended applications to use it. For a proxy-only
-setup, turn off VPN. If all outputs are disabled, the connection provides no
+Open **Proxy**. Under **Device traffic**, enable **TUN** on Windows/Linux or
+**VPN** on Android for system traffic. SOCKS5 and HTTP have switches at the top
+of their own sections; enable them and configure your intended applications.
+For a proxy-only setup, turn off TUN/VPN. If all outputs are disabled, the connection provides no
 application access. On Android, grant VPN consent when prompted and include the
 test application if **Per-app proxy** is enabled.
 
@@ -137,7 +142,8 @@ with Usque's final-exit information and the selected Proton server location.
 ### With SOCKS5 output only
 
 A browser that has not been configured to use the proxy is not testing the chain.
-On Windows, with the default local listener and no proxy authentication, run:
+On Windows, with the default local listener and no proxy authentication, run
+the command below. On Linux, use `curl` with the same arguments:
 
 ```powershell
 curl.exe --proxy socks5h://127.0.0.1:1080 --noproxy localhost https://ip.me
@@ -176,11 +182,11 @@ request is a connection check, not a comprehensive leak test.
   the WireGuard interface to 1280; accepted explicit values are 1280–9000. The WARP
   leg uses its own 1280-byte MTU for a chain. Usque caps TCP MSS for WireGuard over
   H3, but that does not prove all UDP packet sizes work on every path. See the
-  [chain reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/CHAIN_PROXY.md)
+  [chain reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)
   before changing MTU; editing the original file requires importing it again.
 
 Country-based direct rules can send traffic outside both tunnel legs and use
-system DNS by default. Review [Direct DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/encrypted-direct-dns.md)
+system DNS by default. Review [Direct DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/encrypted-direct-dns.md)
 and your bypass settings when interpreting a result.
 
 ## 7. Troubleshoot or change the exit
@@ -196,7 +202,7 @@ and your bypass settings when interpreting a result.
 | Public IP appears unchanged or is not the expected exit | Check that the request used VPN or the explicit proxy, the browser is included on Android, and the destination is not bypassed. Recheck the live configuration and make a fresh request. |
 | Some sites or large transfers stall | In **Settings → Advanced network settings**, select **HTTP/2**, apply and reconnect, then retry the same request. Review the MTU guidance; this changes the outer transport, not Proton's WireGuard endpoint. |
 
-For more context, open [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/network-doctor.md).
+For more context, open [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md).
 Standard checks inspect local state; Deep checks require confirmation and send
 limited probes. Their result does not certify the full Proton chain.
 
@@ -211,11 +217,11 @@ selection and error. Usque does not automatically continue in WARP-only mode.
 This is not a promise to block every application's network access after a VPN
 process exits. On Android, use system **Always-on VPN** and **Block connections
 without VPN** for that blocking policy; follow
-[Android setup](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md#android-and-android-tv).
+[Android setup](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv).
 Proxy-only mode does not provide a system-wide VPN Kill Switch.
 
 This setup does not provide every Proton app feature or promise faster speeds or
 streaming access. Usque is not affiliated with Cloudflare or Proton. Report suspected
 leaks or credential exposure privately under the
-[security policy](https://github.com/GeorgeXie2333/usque-app/blob/main/SECURITY.md), without
+[security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md), without
 attaching a private key or complete configuration.

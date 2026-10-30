@@ -1,10 +1,14 @@
-# 通过 WireGuard over MASQUE 连接 Proton VPN
+# 导入 Proton VPN WireGuard 配置，经 MASQUE 连接
 
 [Wiki 首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) · **简体中文**
 
 利用 Usque 的链式代理，通过 Cloudflare WARP 连接 Proton VPN 的 WireGuard 服务器。
-本教程适用于 **Usque v0.2.8 的 Windows、Android 和 Android TV 版本**，根据该版本
+本教程适用于 **Usque v0.3.3 正式版的 Windows、Linux、Android 和 Android TV 版本**，根据该版本
 界面与实现编写，不是一次真实 Proton VPN 连接或泄漏测试的结果报告。
+
+本文介绍**手动导入 WireGuard 文件**。若希望在 Usque 内准备游客／账号，阅读
+[原生 Proton VPN（实验性）](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)。
+Linux 用户请先完成 [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
 
 ## 1. 理解链路并准备
 
@@ -27,8 +31,8 @@ Usque 先建立 WARP 连接，再在其中建立 WireGuard 连接。Proton 服�
 
 准备以下内容：
 
-- 按[安装指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md)
-  校验并安装的 [Usque 正式版](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.2.8)，
+- 按[安装指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md)
+  校验并安装的 [Usque 正式版](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3)，
   以及已注册的 WARP 账号。先确认普通 WARP 可以连接。
 - 能为所选服务器生成 WireGuard 配置的 Proton VPN 账号。可选服务器和功能取决于账号。
 - 用于妥善保存下载文件的位置。`.conf` 中包含客户端私钥，不要公开文件、展示私钥截图
@@ -55,7 +59,7 @@ Usque 先建立 WARP 连接，再在其中建立 WireGuard 连接。Proton 服�
 `Endpoint` 和 `AllowedIPs`。WireGuard 通过密钥认证，此流程不需要填写 Proton 账号密码
 或 OpenVPN 用户名与密码。使用自己下载的文件，不要照搬他人的示例配置。
 
-Proton 可能调整账号页面，下载流程以其官方指南为准。下文 Usque 操作对应 v0.2.8 界面。
+Proton 可能调整账号页面，下载流程以其官方指南为准。下文 Usque 操作对应 v0.3.3 界面。
 
 ## 3. 导入到 Usque
 
@@ -96,8 +100,9 @@ Usque 保存导入时的内容，此后修改原文件不会更新已保存项�
    切换到兼容的数据平面并应用出口。
 5. 如果原本未连接，回到主页连接。未连接时应用设置只保存选择，不会启动连接。
 
-在**VPN 与本地代理**中，为系统流量保留 VPN，或开启 SOCKS5/HTTP 并为目标应用配置代理。
-仅使用本地代理时关闭 VPN。所有输出均关闭时，连接不会为应用提供访问入口。
+打开**代理**，在**本机流量**中开启 Windows／Linux 的**虚拟网卡**或 Android 的 **VPN**。
+SOCKS5 与 HTTP 在各自分组顶部提供开关，开启后需为目标应用配置代理。
+仅使用本地代理时关闭虚拟网卡／VPN。所有输出均关闭时，连接不会为应用提供访问入口。
 Android 弹出 VPN 授权时按提示授权；如果启用了**分应用代理**，记得勾选用于验证的应用。
 
 等待链式代理页面的**当前连接**显示 Proton 配置已连接。主页会以
@@ -116,7 +121,7 @@ Android 弹出 VPN 授权时按提示授权；如果启用了**分应用代理**
 ### 仅使用 SOCKS5 输出
 
 未配置代理的浏览器无法验证这条链路。在 Windows 上，使用默认本地监听地址且未启用
-代理认证时，可运行：
+代理认证时，可运行以下命令；Linux 使用相同参数的 `curl`：
 
 ```powershell
 curl.exe --proxy socks5h://127.0.0.1:1080 --noproxy localhost https://ip.me
@@ -146,11 +151,11 @@ Android/TV 可使用支持 SOCKS5 和远程 DNS 的应用或浏览器，从已�
 - **MTU：**首次导入先保留下载值。未指定时，Usque 的 WireGuard 接口默认使用 1280，
   显式值允许 1280–9000；链路中的 WARP 段单独使用 1280 字节 MTU。
   Usque 会为 WireGuard over H3 限制 TCP MSS，但这不证明所有路径上的 UDP 大包均可用。
-  修改前先查阅[链式代理参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/CHAIN_PROXY.md)，
+  修改前先查阅[链式代理参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)，
   修改原文件后需要重新导入。
 
 按国家直连规则可能让流量绕过两段隧道，并默认使用系统 DNS。判断结果时，请同时检查
-[直连 DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/encrypted-direct-dns.md)
+[直连 DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/encrypted-direct-dns.md)
 和绕过设置。
 
 ## 7. 排障与更换出口
@@ -166,7 +171,7 @@ Android/TV 可使用支持 SOCKS5 和远程 DNS 的应用或浏览器，从已�
 | 公网 IP 未变化或不是预期出口 | 检查请求是否使用 VPN 或显式代理、Android 是否包含该浏览器、目标是否命中绕过规则。确认实时配置后发起新请求。 |
 | 部分网站或大流量传输卡住 | 在“设置 → 高级网络设置”选择 HTTP/2，应用并重新连接，再重试相同请求。参考 MTU 说明；这改变外层传输，不改变 Proton 的 WireGuard 端点。 |
 
-需要更多信息时，可使用[网络诊断](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/network-doctor.md)。
+需要更多信息时，可使用[网络诊断](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md)。
 标准检查读取本地状态；深度检查经确认后发送有限探测。其结果不证明整条 Proton 链路通过验证。
 
 更换服务器时，导入另一份 `.conf`，选中并应用。返回普通 WARP 时，关闭**启用链式代理**
@@ -177,10 +182,10 @@ Android/TV 可使用支持 SOCKS5 和远程 DNS 的应用或浏览器，从已�
 终止性链路故障会停止整条连接，并保留选择与错误；Usque 不会自动继续使用仅 WARP 模式。
 这不代表 VPN 进程结束后所有应用仍被阻断。Android 如需这一阻断策略，应启用系统的
 **始终开启的 VPN**和**阻止未使用 VPN 的连接**，操作见
-[Android 设置](https://github.com/GeorgeXie2333/usque-app/blob/v0.2.8/docs/INSTALLATION.md#android-and-android-tv)。
+[Android 设置](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv)。
 仅使用本地代理不能提供系统级 VPN 断网保护。
 
 此方案不提供 Proton 官方应用的全部功能，也不承诺提速或流媒体可用性。Usque 与
 Cloudflare 或 Proton 无隶属关系。疑似泄漏或凭据暴露请按
-[安全策略](https://github.com/GeorgeXie2333/usque-app/blob/main/SECURITY.md) 私密报告，
+[安全策略](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md) 私密报告，
 不要附带私钥或完整配置。
