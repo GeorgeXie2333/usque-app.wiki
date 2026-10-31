@@ -4,7 +4,7 @@
 
 利用 Usque 的链式代理，通过 Cloudflare WARP 连接 Proton VPN 的 WireGuard 服务器。
 本教程适用于 **Usque v0.3.3 正式版的 Windows、Linux、Android 和 Android TV 版本**，根据该版本
-界面与实现编写，不是一次真实 Proton VPN 连接或泄漏测试的结果报告。
+界面编写。
 
 本文介绍**手动导入 WireGuard 文件**。若希望在 Usque 内准备游客／账号，阅读
 [原生 Proton VPN（实验性）](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)。
@@ -91,6 +91,10 @@ Usque 保存导入时的内容，此后修改原文件不会更新已保存项�
 校验失败时，按字段及行号提示检查：下载的是否为 WireGuard `.conf`、来源是否正确、
 文本是否完整。必要时重新下载标准配置，不要猜测替代密钥或仅为通过校验而删除不理解的设置。
 
+![粘贴完整的 WireGuard 配置，点击“检查配置”，确认后保存。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/wireguard-import-zh.png)
+
+粘贴完整的 WireGuard 配置，点击“检查配置”，确认后保存。
+
 ## 4. 选用、应用并连接
 
 1. 打开**启用链式代理**。
@@ -108,6 +112,10 @@ Android 弹出 VPN 授权时按提示授权；如果启用了**分应用代理**
 等待链式代理页面的**当前连接**显示 Proton 配置已连接。主页会以
 `WARP → <配置名称>` 标识链路。**已保存的选择**描述保存的设置，**当前连接**描述
 正在运行的配置。WARP RTT 仅衡量 WARP 这一段，不是整条链路的延迟。
+
+![保存后选用配置，开启链式代理并应用修改。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/wireguard-zh.png)
+
+保存后选用配置，开启链式代理并应用修改。
 
 ## 5. 确认最终出口
 
@@ -172,7 +180,7 @@ Android/TV 可使用支持 SOCKS5 和远程 DNS 的应用或浏览器，从已�
 | 部分网站或大流量传输卡住 | 在“设置 → 高级网络设置”选择 HTTP/2，应用并重新连接，再重试相同请求。参考 MTU 说明；这改变外层传输，不改变 Proton 的 WireGuard 端点。 |
 
 需要更多信息时，可使用[网络诊断](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md)。
-标准检查读取本地状态；深度检查经确认后发送有限探测。其结果不证明整条 Proton 链路通过验证。
+标准检查读取本地状态，深度检查可进一步检查连通性；仍需在使用的应用中确认最终出口。
 
 更换服务器时，导入另一份 `.conf`，选中并应用。返回普通 WARP 时，关闭**启用链式代理**
 并应用；未连接时回主页连接。关闭链式代理后，流量路径将不再包含 Proton VPN。

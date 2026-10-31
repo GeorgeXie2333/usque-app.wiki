@@ -6,8 +6,11 @@ Usque 是面向 **Windows、Linux、Android 和 Android TV** 的非官方 Cloudf
 客户端，以 Rust MASQUE 引擎和原生 Flutter 界面提供系统 VPN／虚拟网卡、SOCKS5 与 HTTP 输出。
 
 本 Wiki 以 **v0.3.3 正式版**为准，请从[该 Release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3)
-下载并校验安装包。下方产品参考链接固定到对应标签。开发分支中的本机场景、自定义规则
-即时应用等功能不在本指南范围内，操作前请先确认所安装的版本。
+下载并校验安装包。下方参考文档均对应此版本。
+
+![首页集中显示连接状态、所选账号和常用输出开关。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-zh.png)
+
+首页集中显示连接状态、所选账号和常用输出开关。
 
 ## 从这里开始
 
@@ -38,7 +41,7 @@ VPN Gate、HTTP 或 SOCKS5，链式代理默认关闭。保存配置或浏览来
 使用 Proton VPN 时，按操作方式选择教程：
 
 - [原生 Proton VPN（实验性）](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)：
-  游客／账号准备、人工验证与节点选择。实网认证和完整原生隧道的验证仍有缺失。
+  在应用内准备游客／账号，完成人工验证并选择节点。
 - [导入 Proton WireGuard 配置](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)：
   下载自己的 `.conf`，在 **WireGuard** 中导入，再选用并应用。
 
@@ -68,5 +71,4 @@ Android 若需在 VPN 进程结束后继续阻止流量，须同时开启系统�
 或其他漏洞，请按[安全策略](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md)私密报告。
 贡献者请遵循[当前贡献规则](https://github.com/GeorgeXie2333/usque-app/blob/main/CONTRIBUTING.md)。
 
-Usque 与 Cloudflare 或 Proton 无隶属或背书关系。连接检查成功不等于证明没有泄漏或性能更好。
-macOS 不构建或发布，本版也不提供 iOS 应用。
+Usque 与 Cloudflare 或 Proton 无隶属或背书关系。本版不提供 macOS 或 iOS 应用。

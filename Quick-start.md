@@ -31,6 +31,10 @@ new WARP Secret imports; exporting a Secret cannot restore an account in Usque.
 | HTTP proxy | Switch at the top of the **HTTP proxy** section; configure your application for `127.0.0.1:8080`; HTTPS uses CONNECT |
 | System proxy | Requires HTTP output; affects applications that honor Windows or supported Linux desktop proxy settings |
 
+![Enable the outputs you need in Proxy; use the displayed listener address and port in your app.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proxy-en.png)
+
+Enable the outputs you need in Proxy; use the displayed listener address and port in your app.
+
 VPN/TUN, SOCKS5 and HTTP are enabled by default; Windows system proxy is off.
 Local listeners also use `[::1]` on the same ports. These outputs share one
 WARP connection and may run together. Turning every output off leaves the WARP
@@ -49,19 +53,10 @@ checked apps use it; newly installed apps must be selected. With system
 ## 3. Connect and check the application path
 
 Connect from Home and wait for the current connection to report connected.
-The v0.3.3 tag includes these English interface previews in the disconnected
-state. They illustrate controls and are not live connection-test evidence.
 
-<table>
-  <tr>
-    <td>Windows</td>
-    <td>Android</td>
-  </tr>
-  <tr>
-    <td><img src="https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/assets/screenshots/usque-windows-home.png?raw=true" alt="v0.3.3 Windows Home, disconnected, with Accounts navigation and output controls" width="640"></td>
-    <td><img src="https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/assets/screenshots/usque-android-home.png?raw=true" alt="v0.3.3 Android Home, disconnected, with output summary and bottom navigation" width="220"></td>
-  </tr>
-</table>
+![Choose Connect on Home to start the connection.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-en.png)
+
+Choose Connect on Home to start the connection.
 
 For VPN/TUN, open a fresh request in an included browser. For proxy-only use,
 configure that browser's proxy first, or on Windows use the default unauthenticated
@@ -79,8 +74,7 @@ Android/TV can use a proxy-capable app with remote DNS.
 
 The destination must not match a DIRECT rule. Without a chain, expect the WARP
 exit; with a chain, compare the result with **Current connection** and its final
-exit. A public IP lookup alone does not prove IPv6, DNS or Kill Switch protection,
-and WARP RTT measures only the WARP leg.
+exit. WARP RTT measures the WARP leg; check Current connection for the chain exit.
 
 ## 4. Change settings or add an exit
 

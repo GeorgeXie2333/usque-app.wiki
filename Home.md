@@ -8,9 +8,11 @@ Flutter interface powered by a Rust MASQUE engine.
 
 These guides describe the **v0.3.3 official release**. Download verified packages
 from [that release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3).
-Product references below are pinned to its tag. Development-branch features,
-including local connection scenes and live custom-rule application, are outside
-these guides. Check your installed version before following instructions.
+The reference documents below correspond to this version.
+
+![Home brings the connection, selected account and common output switches together.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-en.png)
+
+Home brings the connection, selected account and common output switches together.
 
 ## Start here
 
@@ -46,8 +48,7 @@ apply and check **Current connection**. Explicit direct rules still apply.
 For Proton VPN, choose the guide matching your workflow:
 
 - [Native Proton VPN (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN):
-  guest/account preparation, manual verification and server selection. Live
-  authentication and complete native-tunnel validation remain limited.
+  prepare a guest/account session, complete verification and choose a server.
 - [Import a Proton WireGuard configuration](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE):
   download your own `.conf`, import it under **WireGuard**, then select and apply.
 
@@ -81,6 +82,4 @@ suspected leaks, credential exposure or vulnerabilities privately under the
 [security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md).
 Contributors should follow the [current contribution rules](https://github.com/GeorgeXie2333/usque-app/blob/main/CONTRIBUTING.md).
 
-Usque is independent of Cloudflare and Proton. A successful connection check
-does not prove leak protection or better performance. macOS is not built or
-released, and this release has no iOS app.
+Usque is independent of Cloudflare and Proton. This release has no macOS or iOS app.

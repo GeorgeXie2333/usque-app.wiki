@@ -29,8 +29,7 @@ prevent saving. Correct the highlighted rows; identical rules are merged.
 An explicit IP REJECT still blocks that connection address even when a domain
 exception permits the name.
 
-**v0.3.3 custom rules are not the later live-update feature.** Read the apply
-result and pending message, and reconnect when required. Saving a rule does not
+After editing custom rules, read the apply result and pending message, and reconnect when required. Saving a rule does not
 prove it is active. Country, LAN and DNS changes also follow their apply and
 reconnect requirements. See the [v0.3.3 routing reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/ROUTING.md).
 
@@ -38,6 +37,10 @@ DIRECT is a routing preference, not a guarantee that a failed direct attempt
 will never use the tunnel. The release retains its protected tunnel fallback
 for applicable failures; a known unavailable physical address family fails
 locally. REJECT does not fall back to another route.
+
+![Choose Direct, Block or Through Usque for each target; more-specific rules take priority.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/routing-en.png)
+
+Choose Direct, Block or Through Usque for each target; more-specific rules take priority.
 
 ## 2. Enable country direct rules or LAN access
 
@@ -80,6 +83,10 @@ IP rejection. An unavailable Ads ruleset is not proof that blocking is active.
 | WARP DNS | **Settings → Advanced network settings → WARP DNS** | WARP tunnel DNS and chain-underlay hostname queries; Plain DNS, DoH or DoT |
 | Final chain exit DNS | The selected chain configuration/provider | Final-exit queries; changing WARP DNS does not replace this policy |
 
+![Configure WARP DNS and Direct DNS separately; enter the DoH URL, then Apply changes.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/dns-en.png)
+
+Configure WARP DNS and Direct DNS separately; enter the DoH URL, then Apply changes.
+
 For encrypted **Direct DNS**, choose DoH or DoT, fill in your provider's fields,
 then apply. DoH needs a full HTTPS URL, such as
 `https://cloudflare-dns.com/dns-query`. DoT needs a certificate name such as
@@ -104,4 +111,4 @@ final-exit policy, not a physical-DNS fallback. See
 Apps using their own encrypted DNS can hide names from Usque, leaving IP rules
 to classify captured traffic. These controls are not a system-wide firewall.
 Test with a fresh request and follow [Troubleshooting](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades)
-if settings are pending or DNS fails; local diagnostics cannot certify no leaks.
+if settings are pending or DNS fails.

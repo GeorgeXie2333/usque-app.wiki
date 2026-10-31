@@ -4,8 +4,7 @@
 
 Use Usque's chain proxy to reach a Proton VPN WireGuard server through Cloudflare
 WARP. This tutorial describes **Usque v0.3.3 official release on Windows, Linux, Android and Android TV**.
-It follows the released interface and implementation; it is not a report of a
-live Proton VPN connection or a leak test.
+Follow the steps below to import, select and use your configuration.
 
 This is the **manual WireGuard file-import workflow**. For guest/account setup
 inside Usque, use [Native Proton VPN (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN).
@@ -104,6 +103,10 @@ WireGuard `.conf`, selected the correct source and copied the entire file. Obtai
 a fresh standard configuration if necessary. Do not guess replacement keys or
 remove unfamiliar settings just to make the check pass.
 
+![Paste the complete WireGuard configuration, choose Check configuration, then save.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/wireguard-import-en.png)
+
+Paste the complete WireGuard configuration, choose Check configuration, then save.
+
 ## 4. Select, apply and connect
 
 1. Turn on **Enable chain proxy**.
@@ -127,6 +130,10 @@ Wait for **Current connection** on the chain page to show the Proton configurati
 as connected. Home identifies the chain as `WARP → <configuration name>`.
 **Saved selection** describes the saved choice; **Current connection** describes
 what is running. WARP RTT measures only the WARP leg, not the whole chain.
+
+![Select the saved configuration, enable chain proxy and apply the change.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/wireguard-en.png)
+
+Select the saved configuration, enable chain proxy and apply the change.
 
 ## 5. Check the final exit
 
@@ -161,8 +168,7 @@ Check it together with the live chain status; IP database names and country labe
 alone do not establish which tunnel was used. Unexpected ISP or Cloudflare-only
 results should be investigated using the table below.
 
-An IPv4 result does not verify IPv6, DNS or Kill Switch behavior. A successful
-request is a connection check, not a comprehensive leak test.
+Use a fresh request and confirm that the destination is not selected for direct routing.
 
 ## 6. DNS, IPv6 and MTU
 
@@ -203,8 +209,8 @@ and your bypass settings when interpreting a result.
 | Some sites or large transfers stall | In **Settings → Advanced network settings**, select **HTTP/2**, apply and reconnect, then retry the same request. Review the MTU guidance; this changes the outer transport, not Proton's WireGuard endpoint. |
 
 For more context, open [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md).
-Standard checks inspect local state; Deep checks require confirmation and send
-limited probes. Their result does not certify the full Proton chain.
+Standard checks inspect local state; confirmed Deep checks can investigate
+reachability. Also check the final exit from the application you use.
 
 To switch servers, import the other `.conf`, select it and apply. To return to
 ordinary WARP, turn off **Enable chain proxy** and apply; reconnect from Home if

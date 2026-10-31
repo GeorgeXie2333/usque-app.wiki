@@ -7,12 +7,8 @@ proxy → Proton VPN** to prepare a guest/account session and choose a WireGuard
 exit after WARP. If you already have a provider-issued `.conf`, use the separate
 [WireGuard import guide](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE).
 
-The native implementation remains under validation. The tagged documentation
-records a bounded synthetic HTTPS guest experiment, not a full native WARP
-connection or a human-puzzle test. Native Android authentication and the complete
-WireGuard/local-agent tunnel were not validated on that candidate. These steps
-describe the interface, not a claim that all live paths have passed. See the
-[v0.3.3 guide and evidence limits](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/PROTON_VPN.md).
+Native Proton VPN is experimental. Guest access and eligible servers depend on
+Proton. See the [Proton VPN guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/PROTON_VPN.md) for full setup details.
 
 ## 1. Prepare the Proton account
 
@@ -35,6 +31,10 @@ Guest access and server eligibility depend on Proton. A rejected guest request
 does not establish that account sign-in also fails. Do not keep retrying a rate
 limit or treat a visible directory as completed VPN authorization.
 
+![Choose Proton VPN in Chain proxy, add an account, then open its Server row.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proton-en.png)
+
+Choose Proton VPN in Chain proxy, add an account, then open its Server row.
+
 ## 2. Select, apply and connect
 
 1. Use the account's **Server** row to search by name, country or city, or choose
@@ -50,11 +50,14 @@ limit or treat a visible directory as completed VPN authorization.
    [connection check](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start).
 
 Choosing a server while connected requires Engine support. If unavailable,
-disconnect first, choose and apply the server, then reconnect. Do not infer
-Android support from another platform or a later development build. Where
+disconnect first, choose and apply the server, then reconnect. Where
 supported, the current connection stays in use until Apply; cancelling the
 picker or discarding the draft does not switch it. Manual server unavailability
 reports an error; choose another server or Automatic.
+
+![Search by server name, country or city, or use Automatic.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proton-servers-en.png)
+
+Search by server name, country or city, or use Automatic.
 
 ```text
 Application → WARP / MASQUE → Proton VPN / WireGuard → Internet

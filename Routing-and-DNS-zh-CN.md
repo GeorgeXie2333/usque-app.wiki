@@ -23,12 +23,16 @@
 可以与更宽泛的 `DIRECT example.com` 共存。同一个规范化目标配置不同动作会阻止保存，
 请修正高亮行；相同规则会合并。即使域名例外允许访问，显式 IP REJECT 仍会阻止对应连接地址。
 
-**v0.3.3 自定义规则不具备后续开发版的即时应用能力。**请阅读应用结果和待应用提示，
+修改自定义规则后，请阅读应用结果和待应用提示，
 按要求重新连接；保存规则不代表已经生效。国家、局域网和 DNS 设置也遵循各自的应用与重连要求。
 详见 [v0.3.3 分流参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/ROUTING.md)。
 
 DIRECT 表示路由偏好，不保证直连失败后绝不经过隧道。本版对适用的失败保留受保护的隧道回退，
 已知物理网络不支持的地址族则在本地失败。REJECT 不会回退到其他路径。
+
+![为每个目标选择直连、拦截或代理；更具体的规则优先。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/routing-zh.png)
+
+为每个目标选择直连、拦截或代理；更具体的规则优先。
 
 ## 2. 启用按国家直连或局域网访问
 
@@ -63,6 +67,10 @@ GeoSite 国家域名分类为可选；没有域名分类时，IP 目标仍可匹
 | WARP DNS | **设置 → 高级网络设置 → WARP DNS** | WARP 隧道及链式底层连接的域名查询，可选普通 DNS、DoH、DoT |
 | 最终链式出口 DNS | 所选链式配置／服务商 | 最终出口的查询；修改 WARP DNS 不会覆盖此策略 |
 
+![WARP DNS 与直连 DNS 分别设置；选择 DoH 后填写地址，并点击“应用修改”。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/dns-zh.png)
+
+WARP DNS 与直连 DNS 分别设置；选择 DoH 后填写地址，并点击“应用修改”。
+
 配置加密**直连 DNS**时，选择 DoH 或 DoT，填写服务商参数并应用。
 DoH 填完整 HTTPS 地址，例如 `https://cloudflare-dns.com/dns-query`；
 DoT 填证书域名，例如 `one.one.one.one`，端口为 `853`。
@@ -80,5 +88,4 @@ DoT 填证书域名，例如 `one.one.one.one`，端口为 `853`。
 详见[链式 DNS 选择](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)。
 
 应用自行使用加密 DNS 时可能隐藏域名，Usque 只能按 IP 规则判断捕获的流量；这些设置不是全系统防火墙。
-请用新请求检查。设置待应用或解析失败时，见[排障指南](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)；
-本地诊断不能证明没有流量泄漏。
+请用新请求检查。设置待应用或解析失败时，见[排障指南](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)。

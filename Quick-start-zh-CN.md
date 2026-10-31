@@ -28,6 +28,10 @@ v0.3.3 在**账号**页管理 WARP 身份；网络设置由各账号共享，一
 | HTTP 代理 | 在 **HTTP 代理**分组顶部开启；应用填写 `127.0.0.1:8080`，HTTPS 通过 CONNECT |
 | 系统代理 | 需先启用 HTTP 输出；适用于遵循 Windows 或受支持 Linux 桌面代理设置的应用 |
 
+![在代理页开启需要的输出；本地应用使用图中的监听地址和端口。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proxy-zh.png)
+
+在代理页开启需要的输出；本地应用使用图中的监听地址和端口。
+
 VPN／虚拟网卡、SOCKS5 和 HTTP 默认开启，Windows 系统代理默认关闭。
 本地监听也使用相同端口的 `[::1]`。这些输出共用一条 WARP 连接，可以同时使用。
 全部关闭后 WARP 连接仍保持，但不承载应用流量；仅本地代理不能提供系统级 VPN 断网保护。
@@ -43,18 +47,11 @@ Android 的**分应用代理**关闭时，所有应用都使用 VPN；开启后�
 ## 3. 连接并检查应用路径
 
 在主页连接，等待当前连接显示已连接。使用 VPN／虚拟网卡时，用包含在 VPN 中的浏览器
-发起新请求。v0.3.3 标签包含以下英文界面预览，均为未连接状态，用于辨认控件，不是实网测试证据。
+发起新请求。
 
-<table>
-  <tr>
-    <td>Windows</td>
-    <td>Android</td>
-  </tr>
-  <tr>
-    <td><img src="https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/assets/screenshots/usque-windows-home.png?raw=true" alt="v0.3.3 Windows 未连接首页，含账号导航与输出控件" width="640"></td>
-    <td><img src="https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/assets/screenshots/usque-android-home.png?raw=true" alt="v0.3.3 Android 未连接首页，含输出概览与底部导航" width="220"></td>
-  </tr>
-</table>
+![点击首页的“连接”按钮开始连接。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-zh.png)
+
+点击首页的“连接”按钮开始连接。
 
 仅使用代理时，先配置浏览器代理；Windows 也可显式测试默认、无认证的 SOCKS5：
 
@@ -67,7 +64,7 @@ curl.exe --proxy socks5h://127.0.0.1:1080 --noproxy localhost https://ip.me
 不要把代理密码放进公开命令。Linux 使用相同参数的 `curl`，Android／TV 使用支持远程 DNS 的代理应用。
 
 测试目标不能命中 DIRECT。未启用链式代理时应为 WARP 出口；启用后需结合**当前连接**核对最终出口。
-单次公网 IP 查询不能证明 IPv6、DNS 或断网保护没有泄漏，WARP RTT 也只衡量 WARP 这一段。
+WARP RTT 只衡量 WARP 这一段，链式出口还需结合“当前连接”检查。
 
 ## 4. 修改设置或添加出口
 

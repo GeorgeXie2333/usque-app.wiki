@@ -2,12 +2,9 @@
 
 [Wiki Home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)
 
-Applies to **Usque v0.3.3 official release**, with the real Rust Engine. The
-separate debug-only UI preview uses simulated data and is not the released app.
-The target baseline is Ubuntu 22.04+, Debian 12+ and supported Fedora, with
-systemd and GNOME/KDE on X11 or Wayland. Package availability does not establish
-that every desktop or native lifecycle has passed isolated testing; see the
-[tagged Linux guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/LINUX_DESKTOP.md).
+Applies to **Usque v0.3.3 official release** on Ubuntu 22.04+, Debian 12+ and
+supported Fedora, with systemd and GNOME/KDE on X11 or Wayland. See the
+[Linux guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/LINUX_DESKTOP.md) for further installation and maintenance details.
 
 ## 1. Choose one package format
 
@@ -65,6 +62,10 @@ Missing dependencies and cancelled authorization can be fixed and retried;
 the installer does not install dependencies automatically. Without FUSE, extract
 the verified AppImage as your normal user and launch `squashfs-root/AppRun`;
 see the tagged guide for extracted-image update limits.
+
+![For AppImage, install the background service from Settings, then restart Usque.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/linux-service-en.png)
+
+For AppImage, install the background service from Settings, then restart Usque.
 
 ## 4. Unlock credentials and connect
 

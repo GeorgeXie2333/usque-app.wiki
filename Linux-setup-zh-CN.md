@@ -2,10 +2,9 @@
 
 [Wiki 首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup) · **简体中文**
 
-适用于使用真实 Rust Engine 的 **Usque v0.3.3 正式版**；单独的调试版 UI preview 使用模拟数据，
-不等于正式应用。目标环境为 Ubuntu 22.04+、Debian 12+ 与受支持的 Fedora，使用 systemd，
-桌面为 X11／Wayland 下的 GNOME／KDE。有安装包不代表每种桌面或原生生命周期都已通过隔离测试，
-验证范围见[标签下 Linux 指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/LINUX_DESKTOP.md)。
+适用于 **Usque v0.3.3 正式版**。支持 Ubuntu 22.04+、Debian 12+ 和受支持的 Fedora，
+需要 systemd，桌面为 X11／Wayland 下的 GNOME／KDE。
+更多安装与维护说明见 [Linux 指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/LINUX_DESKTOP.md)。
 
 ## 1. 选择一种安装格式
 
@@ -54,6 +53,10 @@ AppImage 服务安装需要 `nftables`、`systemd`，以及 Debian／Ubuntu 的 
 或 Fedora 的 `libsecret`，并需要兼容的会话钥匙串。依赖缺失或取消授权后可以修正并重试，
 安装器不会自动安装依赖。没有 FUSE 时，可用普通用户解压已验证 AppImage，再启动
 `squashfs-root/AppRun`；解压运行时的更新限制见标签下指南。
+
+![AppImage 用户可在“设置 → 后台服务”安装服务，完成后重启 Usque。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/linux-service-zh.png)
+
+AppImage 用户可在“设置 → 后台服务”安装服务，完成后重启 Usque。
 
 ## 4. 解锁凭据并连接
 

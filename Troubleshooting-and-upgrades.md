@@ -3,9 +3,7 @@
 [Wiki Home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)
 
 Applies to **Usque v0.3.3 official release**. Start by identifying the installed
-version, platform, output mode, selected chain and exact sanitized error. Later
-development fixes are not part of the v0.3.3 package merely because a source
-manifest still has the same version number.
+version, platform, output mode, selected chain and exact sanitized error.
 
 ## 1. Find the failing stage
 
@@ -16,7 +14,7 @@ manifest still has the same version number.
 | Connected but the browser shows the usual ISP | Check whether VPN/TUN is enabled, the browser uses the local proxy in proxy-only mode, Android includes the browser, and the test destination is not DIRECT. Use a fresh request. |
 | An IP works but names fail | Check the DNS setting for the relevant path: Direct DNS, WARP DNS or final chain DNS. For imported WireGuard, preserve the provider's DNS, addresses and AllowedIPs. Do not remove DNS to force physical-network fallback. |
 | Android selected apps work but other apps cannot connect | With Per-app proxy on, only checked apps use VPN. With system Block connections without VPN, unchecked apps are blocked. Newly installed apps need selection. |
-| Saved settings are not active | Read the pending/apply result and reconnect when requested. v0.3.3 does not include later custom-rule live application. |
+| Saved settings are not active | Read the pending/apply result and reconnect when requested. |
 | Proton verification cannot open or complete | Check the inline error and compatible WebView2/WebKitGTK/system WebView. Guest rejection, bad credentials and rate limits are separate from network failure; see the native Proton guide. |
 | Linux cannot access credentials or the service | Unlock the session Secret Service keyring, check required packages, use Install/Repair service when offered and restart Usque; see Linux setup. |
 
@@ -48,8 +46,11 @@ lost operation succeeded. See [settings confirmation](https://github.com/GeorgeX
 **Unavailable**, **skipped** and **unknown** are not passes or zero measurements.
 HTTP/2 loss and PMTU are unavailable. Deep QUIC probing is skipped while a
 connection is active/starting/stopping or a safe disconnected state is unknown.
-Network Doctor cannot detect physical-network DNS or Kill Switch leaks and does
-not certify the full Proton chain. See [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md).
+See [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md).
+
+![Diagnostics puts the problems first; expand a finding to see its explanation and suggested action.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/diagnostics-en.png)
+
+Diagnostics puts the problems first; expand a finding to see its explanation and suggested action.
 
 ## 3. Upgrade and plan backups
 
@@ -62,7 +63,6 @@ requires the same architecture/format and verified signed manifest.
 v0.2.9 uses 21. Newer configuration is saved on first launch; v0.3.1 and older
 cannot read it. Windows recovery journal version 6 also has compatibility
 limits. Windows installer downgrades are rejected, with no reverse migration.
-The development branch's schema 28 and scenes are not this release's contract.
 
 If you may need an older version, arrange a complete backup of the old
 installation and user data, including platform-protected credentials, before

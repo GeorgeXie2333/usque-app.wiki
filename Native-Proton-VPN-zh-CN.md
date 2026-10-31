@@ -6,10 +6,8 @@
 选择位于 WARP 之后的 WireGuard 出口。已有服务商签发的 `.conf` 时，使用另一篇
 [WireGuard 导入教程](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)。
 
-原生实现仍在验证中。标签下文档记录的是有限的合成 HTTPS 游客实验，没有测试完整原生 WARP
-连接或真人拼图；该候选的 Android 原生认证和完整 WireGuard／local-agent 隧道仍未实测。
-以下说明界面操作，不代表所有实网路径已经通过验证，详见
-[v0.3.3 指南与证据边界](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/PROTON_VPN.md)。
+原生 Proton VPN 为实验性功能，游客访问和可用节点由 Proton 决定。
+完整设置说明见 [Proton VPN 指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/PROTON_VPN.md)。
 
 ## 1. 准备 Proton 账号
 
@@ -25,6 +23,10 @@
 游客访问及可用节点由 Proton 决定。游客请求被拒不代表账号登录同样失败；遇到限流不要连续重试，
 也不能将目录可见视为 VPN 授权已完成。
 
+![在链式代理中选择 Proton VPN，添加账号后可从“节点”进入选择器。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proton-zh.png)
+
+在链式代理中选择 Proton VPN，添加账号后可从“节点”进入选择器。
+
 ## 2. 选用、应用并连接
 
 1. 点击账号的**节点**行，按名称、国家或城市搜索，或选择**自动选择**。
@@ -37,8 +39,12 @@
    [连接检查](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start-zh-CN)。
 
 连接期间选择节点需要引擎支持。若不可用，先断开，再选用、应用节点并重新连接。
-不要从其他平台或较新的开发构建推断 Android 已支持此操作。支持时，在点击应用前仍使用原连接；
+支持时，在点击应用前仍使用原连接；
 取消选择器或丢弃草稿不会切换。手动节点不可用会报错，可选择其他节点或自动选择。
+
+![按节点名称、国家或城市搜索，也可以使用“自动选择”。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proton-servers-zh.png)
+
+按节点名称、国家或城市搜索，也可以使用“自动选择”。
 
 ```text
 应用 → WARP / MASQUE → Proton VPN / WireGuard → 互联网
