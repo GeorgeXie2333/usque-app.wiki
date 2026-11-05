@@ -21,8 +21,8 @@ Usque 是面向 **Windows、Linux、Android 和 Android TV** 的非官方 Cloudf
 | Android / Android TV | Android 8.0，API 26 | arm64-v8a、x86_64 或 armeabi-v7a APK；不清楚 ABI 时使用通用 APK |
 
 1. 选择正式安装包，安装前核对文件哈希与签名身份；Linux 还需验证签名清单。
-2. 完成引导并注册个人版 WARP 账号，可选填 WARP License Key；不支持导入新的 WARP Secret。
-3. 打开**代理**选择 VPN／虚拟网卡或本地代理输出，再到主页连接。
+2. 完成引导并注册个人版 WARP 账号，可选填 WARP 许可证密钥；不支持导入新的 WARP Secret。
+3. 打开**代理**选择 VPN／虚拟网卡或本地代理输出，再到首页连接。
    WARP 连接已建立、输出已开启、应用确实使用该输出，是三个不同的状态。
 
 控件位置、默认值与连接检查见[快速开始](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start-zh-CN)。
@@ -64,7 +64,7 @@ VPN Gate、HTTP 或 SOCKS5，链式代理默认关闭。保存配置或浏览来
 
 仅使用本地代理时，只覆盖已配置代理的应用，不能提供系统级 VPN 断网保护。
 Android 若需在 VPN 进程结束后继续阻止流量，须同时开启系统的**始终开启的 VPN**和
-**阻止未使用 VPN 的连接**，详见 [Android 设置](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv)。
+**屏蔽未使用 VPN 的所有连接**，详见 [Android 设置](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv)。
 
 普通问题请先搜索 [Issues](https://github.com/GeorgeXie2333/usque-app/issues)，报告版本、平台、
 输出模式和脱敏后的错误。不要公开私钥、真实 VPN 配置或原始诊断包。疑似流量泄漏、凭据暴露

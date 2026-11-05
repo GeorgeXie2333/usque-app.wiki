@@ -11,7 +11,7 @@
    按[安装指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#verify-before-installing)
    核对 SHA-256 与签名者。Windows 手动安装使用 EXE；Linux 还需阅读
    [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
-2. 打开 Usque，阅读条款并注册个人版 WARP 账号，WARP License Key 为可选项。
+2. 打开 Usque，阅读条款并注册个人版 WARP 账号，WARP 许可证密钥 为可选项。
    引导中断后，先使用页面提供的检查／继续操作核对保存结果，再考虑重新注册。
 3. Android 引导只申请可选通知权限；连接需要 VPN 输出时才申请系统 VPN 授权，
    授权可能断开另一个 VPN。仅使用本地代理不申请 VPN 授权。
@@ -41,12 +41,12 @@ VPN／虚拟网卡、SOCKS5 和 HTTP 默认开启，Windows 系统代理默认�
 已保存的选择不代表当前连接已经使用该设置。
 
 Android 的**分应用代理**关闭时，所有应用都使用 VPN；开启后只有勾选的应用使用，
-新安装的应用需要手动勾选。若系统同时开启**阻止未使用 VPN 的连接**，未勾选应用会被阻止联网，
+新安装的应用需要手动勾选。若系统同时开启**屏蔽未使用 VPN 的所有连接**，未勾选应用会被阻止联网，
 而不是直接访问网络。
 
 ## 3. 连接并检查应用路径
 
-在主页连接，等待当前连接显示已连接。使用 VPN／虚拟网卡时，用包含在 VPN 中的浏览器
+在首页连接，等待当前连接显示已连接。使用 VPN／虚拟网卡时，用包含在 VPN 中的浏览器
 发起新请求。
 
 ![点击首页的“连接”按钮开始连接。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-zh.png)
@@ -75,5 +75,5 @@ WARP RTT 只衡量 WARP 这一段，链式出口还需结合“当前连接”�
 设置例外见[分流与 DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)。
 
 Android 若需在 VPN 进程结束后继续阻止联网，须同时开启系统的**始终开启的 VPN**和
-**阻止未使用 VPN 的连接**。可从**设置 → 连接与保护 → 打开始终开启 VPN 设置**进入。
+**屏蔽未使用 VPN 的所有连接**。可从**设置 → 连接与保护 → 打开始终开启 VPN 设置**进入。
 连接或应用失败时，参见[排障与升级](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)。

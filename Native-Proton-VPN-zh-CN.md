@@ -33,7 +33,7 @@
    账号未连接时，可用**刷新列表**更新目录。
 2. 选用 Proton 账号，这会在草稿中启用链式代理。外层选用已注册的 WARP 账号，传输使用自动、
    HTTP/3 或 HTTP/2 CONNECT-IP；**L4 无法承载此 WireGuard 出口**。
-3. 点击**应用修改**，或在提供时点击**应用并重新连接**。原本未连接时，应用后还需到主页主动连接。
+3. 点击**应用修改**，或在提供时点击**应用并重新连接**。原本未连接时，应用后还需到首页主动连接。
    切换节点可能中断已有应用连接。
 4. 检查**当前连接**与账号的运行状态，再通过已开启的输出发起新请求，操作见
    [连接检查](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start-zh-CN)。
@@ -77,6 +77,6 @@ Linux 需要兼容的系统 WebKitGTK 4.1／4.0；Android 使用系统 WebView�
 仅从本机移除不会承诺远程撤销，必要时需通过 Proton 单独撤销；这些操作不会退出其他设备的会话。
 
 仅本地代理不能提供系统级 VPN 断网保护。Android 若需在 VPN 进程结束后继续阻止联网，
-须同时开启系统的“始终开启的 VPN”和“阻止未使用 VPN 的连接”。其他说明见
+须同时开启系统的“始终开启的 VPN”和“屏蔽未使用 VPN 的所有连接”。其他说明见
 [排障指南](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)
 与[链式代理参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)。
