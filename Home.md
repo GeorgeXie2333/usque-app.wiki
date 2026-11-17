@@ -1,85 +1,45 @@
-# Usque Wiki
+# Usque user guide
 
 **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN)
 
-Usque is an unofficial Cloudflare WARP client for **Windows, Linux, Android and
-Android TV**. It combines system VPN/TUN, SOCKS5 and HTTP outputs in a native
-Flutter interface powered by a Rust MASQUE engine.
+Usque helps you connect using Cloudflare WARP. These guides cover **Usque v0.3.5**, from installation and your first connection to solving common problems.
 
-These guides describe the **v0.3.3 official release**. Download verified packages
-from [that release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3).
-The reference documents below correspond to this version.
+Usque is an independent project and is not affiliated with Cloudflare or Proton.
 
-![Home brings the connection, selected account and common output switches together.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-en.png)
+## New here?
 
-Home brings the connection, selected account and common output switches together.
+1. Open the [v0.3.5 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5) and choose a file for your device.
+2. Follow [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) to install Usque, set up an account and connect.
+3. Open a browser or another app and check that it is using the Usque connection.
 
-## Start here
-
-| Device | Minimum system | Package |
+| Device | System needed | Download |
 | --- | --- | --- |
-| Windows | Windows 10 2004, build 19041; x86-64-v2 CPU for x64 | Native x64-v2 or ARM64 EXE; MSI is reserved for in-app updates |
-| Linux | Ubuntu 22.04+, Debian 12+, supported Fedora; systemd | Generic amd64 or arm64, in AppImage, deb or rpm format |
-| Android / Android TV | Android 8.0, API 26 | arm64-v8a, x86_64 or armeabi-v7a APK; universal APK if the ABI is unknown |
+| Windows | Windows 10 2004 or later | Windows x64-v2 EXE for a compatible 64-bit PC, or Windows ARM64 EXE for an ARM PC |
+| Mac | macOS 13 or later | macOS arm64 DMG for Apple silicon; macOS x86_64 DMG for Intel |
+| Linux | Ubuntu 22.04, Debian 12, a supported Fedora version or later | See [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup) |
+| Android phones, tablets and TV | Android 8.0 or later | Choose the APK for your device, or the universal APK if unsure |
 
-1. Choose an official package and verify its hash and signing identity before
-   installing. Linux also requires its signed manifest check.
-2. Complete setup and register a Consumer WARP account. A WARP License Key is
-   optional; new WARP Secret imports are not supported.
-3. Open **Proxy**, choose the VPN/TUN or local proxy outputs, then connect from
-   Home. A connected WARP session, an enabled output and an application using
-   that output are three separate things.
+Before installing, follow the [installation instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing) to verify the file and its signature. Stop if they do not match.
 
-Follow [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start)
-for the controls, defaults and a connection check. For installation, upgrades
-and removal, see [the v0.3.3 installation guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md).
+> **Mac users:** The v0.3.5 Mac app does not provide a system-wide VPN. Set up a local proxy in each app you want to use with Usque. See [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup).
 
-## Choose an optional chain exit
-
-```text
-Application → WARP / MASQUE → selected chain exit → Internet
-```
-
-Open **Proxy → Chain proxy** for OpenVPN, WireGuard, WARP via WireGuard,
-Proton VPN, VPN Gate, HTTP or SOCKS5. The chain is off by default. Saving a
-configuration or browsing a source does not establish a connection; select,
-apply and check **Current connection**. Explicit direct rules still apply.
-
-For Proton VPN, choose the guide matching your workflow:
-
-- [Native Proton VPN (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN):
-  prepare a guest/account session, complete verification and choose a server.
-- [Import a Proton WireGuard configuration](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE):
-  download your own `.conf`, import it under **WireGuard**, then select and apply.
-
-Neither WireGuard path supports experimental L4. See
-[the chain reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)
-for other exits and their DNS and traffic limits.
-
-## Find a guide
+## What would you like to do?
 
 | Task | Guide |
 | --- | --- |
-| Make your first connection or use a local proxy | [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) |
-| Install Linux, unlock the keyring or set up its service | [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup) |
-| Choose direct, blocked or tunneled destinations; configure DNS | [Routing and DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS) |
-| Investigate a connection, upgrade or recovery problem | [Troubleshooting and upgrades](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades) |
-| Generate or import a WARP WireGuard exit | [WARP via WireGuard](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/WARP_WIREGUARD.md) |
-| Understand TCP-only experimental L4 | [L4 reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/L4_PROXY.md) |
-| Find technical references | [v0.3.3 documentation index](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/README.md) |
+| Install and make a first connection | [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) |
+| Install on a Mac and set up an app | [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup) |
+| Install and connect on Linux | [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup) |
+| Save and switch between favorite settings | [Using scenes](https://github.com/GeorgeXie2333/usque-app/wiki/Scenes) |
+| Send some websites directly or block ads | [Routing and DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS) |
+| Use Proton VPN after WARP | [Sign in to Proton (experimental)](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN) · [Import a Proton configuration](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| Fix a connection, update or uninstall problem | [Common problems and updates](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades) |
 
-## Protection and help
+## Before you begin
 
-Proxy-only operation covers applications configured to use the proxy and does
-not provide a system-wide VPN Kill Switch. On Android, blocking after the VPN
-process ends requires both system **Always-on VPN** and **Block connections
-without VPN**. See [Android setup](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#android-and-android-tv).
+- “Connected” means Usque is connected to WARP. To use that connection in an app, also turn on the appropriate VPN or proxy and check the app's settings.
+- A local proxy only handles apps configured to use it. Other apps may continue using the ordinary network.
+- Older versions cannot directly read settings updated by v0.3.5. If you may need to return to an older version, first read [updates and backups](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades#back-up-before-updating).
+- Never post passwords, private keys, complete configurations or unchecked diagnostic bundles. Report suspected privacy or security problems privately using the [security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/SECURITY.md).
 
-For ordinary bugs, search [Issues](https://github.com/GeorgeXie2333/usque-app/issues)
-and provide the version, platform, output mode and sanitized error. Never post
-private keys, real VPN configurations or raw diagnostic bundles. Report
-suspected leaks, credential exposure or vulnerabilities privately under the
-[security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md).
-Contributors should follow the [current contribution rules](https://github.com/GeorgeXie2333/usque-app/blob/main/CONTRIBUTING.md).
-
-Usque is independent of Cloudflare and Proton. This release has no macOS or iOS app.
+For more information, see the [v0.3.5 documentation index](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/README.md).

@@ -1,75 +1,46 @@
-# 排障与升级
+# 常见问题与升级
 
-[Wiki 首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades) · **简体中文**
+[使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades) · **简体中文**
 
-适用于 **Usque v0.3.3 正式版**。先确认安装版本、平台、输出模式、所选链式出口和脱敏后的准确错误。
+本页适用于 Usque v0.3.5。遇到问题时，先记下设备类型、Usque 版本和页面显示的错误。
 
-## 1. 找到失败环节
+## 无法连接怎么办？
 
-| 现象 | 下一步检查 |
-| --- | --- |
-| 普通 WARP 无法连接 | 确认账号准备完成，首次测试保持端点／传输自动并阅读连接错误。先检查本地诊断；比较 H3 与 H2 时需明确应用并重连。 |
-| WARP 能连，链式出口失败 | 检查链式页面的“当前连接”和行内错误，保存配置不等于出口运行。确认来源、账号、节点，应用选择并使用兼容传输；WireGuard／Proton 不支持 L4。 |
-| 显示连接，浏览器仍显示运营商出口 | 检查 VPN／虚拟网卡开关、仅代理时浏览器是否使用代理、Android 是否勾选浏览器，以及测试目标是否 DIRECT；重新发起请求。 |
-| IP 可用，域名无法解析 | 按路径检查直连 DNS、WARP DNS 或最终链式 DNS。导入的 WireGuard 保留服务商 DNS、地址及 AllowedIPs，不要通过删除 DNS 强迫回退物理网络。 |
-| Android 部分应用可用，其他应用断网 | 分应用代理开启后只有勾选应用使用 VPN；系统“屏蔽未使用 VPN 的所有连接”会阻止其他应用。新装应用需手动勾选。 |
-| 设置已保存但未生效 | 阅读待应用／应用结果，按提示重连。 |
-| Proton 验证无法打开或完成 | 检查行内错误及兼容 WebView2／WebKitGTK／系统 WebView；游客被拒、密码错误、限流和网络故障不同，详见原生 Proton 指南。 |
-| Linux 无法读取凭据或访问服务 | 解锁会话 Secret Service 钥匙串、检查依赖，页面提供时安装／修复服务并重启 Usque，详见 Linux 入门。 |
+1. 确认设备本身可以联网，并在**配置 → 账号管理**中检查 WARP 账号是否准备完成。
+2. 第一次尝试时，保留默认连接设置；如果开启过链式代理，先关闭并应用，确认普通 WARP 能否连接。
+3. 阅读首页或相关页面的错误提示，再按提示重试。如果设置结果显示待确认，先点击**刷新状态**，不要反复提交同一操作。
+4. 仍无法解决时，打开**设置 → 工具 → 网络质量 → 运行网络诊断**，查看检查结果和建议。标准检查读取本机状态；深度检查会在确认后发送测试请求，可选择取消。
 
-具体步骤见[快速开始](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start-zh-CN)、
-[分流与 DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)、
-[原生 Proton](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)
-或 [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
-L4 是实验性 TCP 代理模式，自动不会选用；未使用受支持的 OpenVPN TCP 链式出口时，不支持普通 UDP。
+## 显示已连接，但应用无法上网
 
-出现**暂时无法确认网络设置是否已生效**时，点击**刷新状态**。
-这是本地设置确认，不等于网站可达性检查；刷新不会重复保存或重新连接。
-持续提示时，按界面说明退出、重新打开并核对设置，不要假设丢失回复的操作已经成功。
-详见[设置结果确认](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/NETWORK_SETTINGS.md#unconfirmed-settings--设置结果未确认)。
+- 在**代理**中确认所需的 VPN／虚拟网卡或本地代理已开启。
+- 仅使用本地代理时，确认该应用已填写正确地址和端口。Mac 用户请看 [Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)。
+- Android 开启分应用代理时，确认已勾选该应用；系统开启“屏蔽未使用 VPN 的所有连接”时，未勾选的应用会无法联网。
+- 检查是否设置了直连或拦截规则。改完设置后阅读应用结果，再重新打开网站。
+- 使用 Proton 或其他出口时，到链式代理页面查看**当前连接**和错误；WARP 已连接并不表示其他出口也已连接。
 
-## 2. 运行网络诊断
+## Android 断开后仍想阻止联网
 
-1. 打开**设置 → 工具 → 网络质量 → 运行网络诊断**，标准检查会进入诊断页；本版首页没有诊断快捷入口。
-2. 阅读各项结果和建议。标准检查只读取本地状态，不向外请求，也不修改网络设置。
-3. 需要额外连通性检查时，等待本次结束，选择**深度**并启动诊断。
-   阅读确认框中的外部请求说明后再运行深度检查，不希望发出请求时可取消。
-4. 使用**导出诊断包**查看范围并保存本地报告，不会自动上传；分享前先检查内容。
+应用内保护无法在 VPN 进程结束后继续工作。如需在此情况下仍阻止未使用 VPN 的连接，请在 Android 系统设置中同时开启**始终开启的 VPN**和**屏蔽未使用 VPN 的所有连接**。可从 Usque 的**设置 → 连接与保护 → 打开“始终开启的 VPN”设置**进入；不同设备的系统提示可能不同。
 
-**不可用**、**已跳过**或**未知**不等于通过，也不等于零读数。HTTP/2 的丢包率和 PMTU 不可用。
-连接活动中、正在启动／停止或无法确认安全断开时，深度 QUIC 探测会跳过。
-详细说明见[网络诊断参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md)。
+开启系统阻止后，不使用 VPN 的应用也可能无法联网。仅使用本地代理不能提供系统级 VPN 断网保护。
 
-![诊断页先列出需要处理的问题，展开后可查看说明和建议。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/diagnostics-zh.png)
+## 升级前先备份
 
-诊断页先列出需要处理的问题，展开后可查看说明和建议。
+v0.3.5 首次启动会更新旧设置。更新后，v0.3.4 及更早版本无法直接读取这些设置；重新安装旧版不会自动恢复。Windows 安装程序也不支持降级。
 
-## 3. 升级与备份安排
+如果可能需要返回旧版，升级前应备份旧版安装和用户数据，包括受系统保护的账号信息，并向维护者确认适合你设备的恢复方法。单独复制配置文件、导出诊断包或导出 WARP 登录信息都不是完整备份。不要修改版本字段或删除恢复记录来强行启动旧版。
 
-仅下载[已验证的正式安装包](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3)。
-应用内更新在下载和安装前需要确认：Windows 使用平台安装程序，Android 请求系统安装确认，
-Linux 要求相同架构／格式并验证签名清单。
+确认备份安排后，使用应用内更新，或从 [v0.3.5 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5)选择与设备和安装方式匹配的正式安装包。按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing)核对文件与签名，再按提示安装。更新可能暂时断开连接；Linux 请继续使用原来的安装格式。
 
-**v0.3.3 使用配置 schema 26**；v0.3.1 为 24，v0.3.0 为 23，v0.2.9 为 21。
-新版本首次启动会保存迁移结果，v0.3.1 及更早版本无法读取。Windows 恢复日志版本 6 也有兼容限制。
-Windows 安装器不支持降级，也不提供逆向迁移。
+## 安装或卸载失败
 
-如果可能需要旧版，请在升级前安排旧安装及用户数据的完整备份，包括平台保护的凭据，
-并向维护者询问对应设备的恢复步骤。复制配置、导出诊断包或导出 WARP Secret 都不等于完整备份。
-重装旧包不会撤销迁移，不要修改 `schema_version` 或删除恢复记录绕过兼容检查。
-详见[升级配置兼容性](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#configuration-compatibility-when-upgrading)。
+- 安装文件或签名核对不一致时，不要继续安装，也不要关闭系统安全功能来绕过警告。
+- Windows 卸载默认保留个人数据，只有明确选择删除才会删除；Android 卸载会删除应用数据。Linux 删除 AppImage 文件不会移除已安装的后台服务。
+- 如果卸载或恢复网络失败，请保留错误和恢复记录，不要自行删除服务、网络设置或恢复记录。详细步骤见[安装与卸载说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md)。
 
-## 4. 处理安装与恢复错误
+## 寻求帮助
 
-- **Windows 发布者警告：**1.0 前使用项目固定自签名身份，需按 Release 核对文件哈希及证书 SHA-256。
-  不要关闭杀毒／防火墙或仅为隐藏警告而导入证书；文件或签名者不一致时不能使用。
-- **断开后仍有网卡：**Windows 会保留以供复用，完整退出应用后才开始移除；明确的移除／恢复错误需要调查。
-- **恢复或卸载失败：**保留错误与恢复记录，不要删除服务、网卡、恢复日志、路由或防火墙状态强行移除。
-  v0.2.4 无法卸载时，安装指南提供先升级到已验证的 v0.2.5 或更新正式包再卸载的步骤。
-- **个人数据：**Windows 卸载默认保留数据，须明确勾选才删除；Linux 软件包也保留数据。
-  Android 卸载会删除应用私有数据及 Keystore 项；重装后无法向 Usque 导入已导出的 Secret。
+先搜索已有的 [Issues](https://github.com/GeorgeXie2333/usque-app/issues)。报告时写明设备、版本、使用 VPN 还是本地代理、操作步骤和经过检查的错误信息。
 
-完整操作见[安装与卸载](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md)。
-普通问题请先搜索 [Issues](https://github.com/GeorgeXie2333/usque-app/issues)，只分享版本、平台、
-输出／链式模式、脱敏错误或经过检查的选定证据。不要公开原始诊断包、凭据或真实配置。
-疑似泄漏或漏洞请按[安全策略](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md)私密报告。
+诊断包保存在本机，不会自动上传；分享前请检查内容。不要公开密码、私钥、完整 VPN 配置、验证信息或原始诊断包。疑似隐私泄露或安全问题请按照[安全说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/SECURITY.md)私下报告。

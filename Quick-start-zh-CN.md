@@ -1,79 +1,55 @@
 # 快速开始
 
-[Wiki 首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) · **简体中文**
+[使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) · **简体中文**
 
-适用于 **Usque v0.3.3 正式版**的 Windows、Linux、Android 和 Android TV。
-建议先确认普通 WARP 可以使用，再添加链式出口。
+本教程适用于 Usque v0.3.5。建议先完成普通 WARP 连接，再尝试其他功能。
 
-## 1. 安装并准备账号
+## 1. 下载并安装
 
-1. 从 [v0.3.3 Release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3)下载匹配架构的安装包，
-   按[安装指南](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#verify-before-installing)
-   核对 SHA-256 与签名者。Windows 手动安装使用 EXE；Linux 还需阅读
-   [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
-2. 打开 Usque，阅读条款并注册个人版 WARP 账号，WARP 许可证密钥 为可选项。
-   引导中断后，先使用页面提供的检查／继续操作核对保存结果，再考虑重新注册。
-3. Android 引导只申请可选通知权限；连接需要 VPN 输出时才申请系统 VPN 授权，
-   授权可能断开另一个 VPN。仅使用本地代理不申请 VPN 授权。
+1. 打开 [v0.3.5 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5)，展开页面中的 **Assets**（下载文件）。
+2. 选择适合设备的文件：
+   - **Windows：**大多数普通 64 位电脑选择名称含 windows-x64-v2 的 EXE；ARM 电脑选择 windows-arm64 EXE。手动安装请选择 EXE。
+   - **Mac：**Apple 芯片选择 macos-arm64 DMG，Intel 芯片选择 macos-x86_64 DMG。可通过苹果菜单的“关于本机”查看芯片。
+   - **Linux：**Ubuntu／Debian 通常选择 deb，Fedora 通常选择 rpm；也可选 AppImage。先阅读 [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
+   - **Android／Android TV：**选择适合设备的 APK；不确定时选 android-universal APK。
+3. 安装前按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing)核对下载文件和签名。核对不一致时不要安装。
+4. 打开下载的文件，按系统提示安装。Windows 需要管理员许可；Android 可能询问是否允许浏览器或文件管理器安装应用。Mac 的详细步骤见 [Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)。
 
-v0.3.3 在**账号**页管理 WARP 身份；网络设置由各账号共享，一次只能连接一个 WARP 账号。
-不支持导入新的 WARP Secret，因此导出 Secret 也不能用于在 Usque 中恢复账号。
+## 2. 设置 WARP 账号
 
-## 2. 在“代理”中选择输出
+1. 打开 Usque，阅读并确认初次使用的提示。
+2. 按引导注册个人版 WARP 账号。没有 WARP 许可证密钥也可以继续；有密钥时可按提示填写。
+3. 如果设置中断，先使用页面提供的**检查结果**或**继续使用已保存账号**，再决定是否重试。不要连续重复注册。
+4. 完成后可从**配置 → 账号管理**查看或管理账号。一次连接使用一个 WARP 账号。
 
-| 输出 | 控件与用途 |
-| --- | --- |
-| VPN／虚拟网卡 | Windows／Linux 的**代理 → 本机流量 → 虚拟网卡**，Android 为 **VPN**；系统流量仍遵循绕过与分应用规则 |
-| SOCKS5 | 在 **SOCKS5 代理**分组顶部开启；应用填写 `127.0.0.1:1080` 并使用远程 DNS |
-| HTTP 代理 | 在 **HTTP 代理**分组顶部开启；应用填写 `127.0.0.1:8080`，HTTPS 通过 CONNECT |
-| 系统代理 | 需先启用 HTTP 输出；适用于遵循 Windows 或受支持 Linux 桌面代理设置的应用 |
+账号信息保存在本机。导出的 WARP 登录信息目前不能重新导入 Usque，因此不能把它当作完整备份。
 
-![在代理页开启需要的输出；本地应用使用图中的监听地址和端口。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/proxy-zh.png)
+## 3. 选择让应用如何联网
 
-在代理页开启需要的输出；本地应用使用图中的监听地址和端口。
+打开**代理**，检查需要的开关：
 
-VPN／虚拟网卡、SOCKS5 和 HTTP 默认开启，Windows 系统代理默认关闭。
-本地监听也使用相同端口的 `[::1]`。这些输出共用一条 WARP 连接，可以同时使用。
-全部关闭后 WARP 连接仍保持，但不承载应用流量；仅本地代理不能提供系统级 VPN 断网保护。
+- **Windows／Linux：**在**本机流量**中开启**虚拟网卡**，让设备流量按你的设置使用连接。
+- **Android：**在**本机流量**中开启 **VPN**。首次连接时系统会询问是否允许，授权可能断开另一个 VPN。
+- **Mac：**正式版没有系统 VPN。开启 **SOCKS5 代理**或 **HTTP 代理**，并在需要使用的应用中填写代理地址。参见 [Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)。
+- **只想让个别应用使用连接：**开启对应的 **SOCKS5 代理**或 **HTTP 代理**，再到该应用的网络设置中填写地址。默认地址分别是 127.0.0.1:1080 和 127.0.0.1:8080；如果你改过端口，请使用页面显示的值。
 
-输出开关立即生效；监听地址、端口和认证的修改需要点击**应用修改**。
-其他设置可能需要**应用并重新连接**，或保留到下次手动连接。请阅读应用结果：
-已保存的选择不代表当前连接已经使用该设置。
+本地代理只影响使用它的应用。所有开关都关闭时，Usque 即使显示已连接，也不会为应用提供联网入口。
 
-Android 的**分应用代理**关闭时，所有应用都使用 VPN；开启后只有勾选的应用使用，
-新安装的应用需要手动勾选。若系统同时开启**屏蔽未使用 VPN 的所有连接**，未勾选应用会被阻止联网，
-而不是直接访问网络。
+Android 的**分应用代理**开启后，只有选中的应用使用 VPN；新安装的应用需要手动勾选。如果 Android 同时开启了“屏蔽未使用 VPN 的所有连接”，未选中的应用会无法联网。
 
-## 3. 连接并检查应用路径
+## 4. 连接并检查
 
-在首页连接，等待当前连接显示已连接。使用 VPN／虚拟网卡时，用包含在 VPN 中的浏览器
-发起新请求。
+1. 回到**首页**，点击**连接**，等待显示**已连接**。
+2. 使用 VPN 的设备上，打开包含在 VPN 内的浏览器，访问一个平时可以打开的网站。
+3. 仅使用本地代理时，先在浏览器或其他应用中设置代理，再从该应用打开网站。
+4. 如需查看对外显示的地址，可在刚才使用的浏览器中访问 [ip.me](https://ip.me)。该网站会收到你的请求。若结果不符合预期，先检查应用是否使用了 VPN 或代理，以及是否设置过直连规则。
 
-![点击首页的“连接”按钮开始连接。](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/home-zh.png)
+能打开网站只说明这次请求成功，不代表所有应用、所有网络请求或断网保护都已验证。
 
-点击首页的“连接”按钮开始连接。
+## 5. 接下来
 
-仅使用代理时，先配置浏览器代理；Windows 也可显式测试默认、无认证的 SOCKS5：
+- 想记住不同的连接选择？试试[场景](https://github.com/GeorgeXie2333/usque-app/wiki/Scenes-zh-CN)。
+- 想在 WARP 之后使用 Proton VPN？先读[导入 Proton 配置](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)。
+- 连接失败或设置没有生效？查看[常见问题与升级](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)。
 
-```powershell
-curl.exe --proxy socks5h://127.0.0.1:1080 --noproxy localhost https://ip.me
-```
-
-这会向外部公网 IP 查询服务发送请求。若监听已修改，请使用实际地址；`socks5h` 使用远程 DNS，
-`--noproxy localhost` 避免继承的宽泛 `NO_PROXY` 设置绕过本次测试。
-不要把代理密码放进公开命令。Linux 使用相同参数的 `curl`，Android／TV 使用支持远程 DNS 的代理应用。
-
-测试目标不能命中 DIRECT。未启用链式代理时应为 WARP 出口；启用后需结合**当前连接**核对最终出口。
-WARP RTT 只衡量 WARP 这一段，链式出口还需结合“当前连接”检查。
-
-## 4. 修改设置或添加出口
-
-首次测试先保持端点和传输为**自动**。自动传输尝试 HTTP/3，失败后回退 HTTP/2，不会选择 L4。
-可选出口见[原生 Proton（实验性）](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)、
-[Proton WireGuard 导入](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)
-或[链式代理参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md)。
-设置例外见[分流与 DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)。
-
-Android 若需在 VPN 进程结束后继续阻止联网，须同时开启系统的**始终开启的 VPN**和
-**屏蔽未使用 VPN 的所有连接**。可从**设置 → 连接与保护 → 打开始终开启 VPN 设置**进入。
-连接或应用失败时，参见[排障与升级](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)。
+首次使用时保留自动设置即可。v0.3.5 可调整**设置 → 高级网络设置 → MASQUE 多路复用连接数**：默认是 1，可设置为 1 至 8；修改后点击**应用修改**，当前连接会重新连接。更多连接可能占用更多资源，也不保证速度更快，不确定时保持默认值。

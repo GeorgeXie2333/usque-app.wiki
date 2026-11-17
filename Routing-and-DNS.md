@@ -1,114 +1,44 @@
 # Routing and DNS
 
-[Wiki Home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)
+[Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)
 
-Applies to **Usque v0.3.3 official release**. Routing and DNS settings are shared
-across WARP accounts. A chain exit does not override explicit direct rules or
-Android app exclusions.
+This guide covers Usque v0.3.5. Routing lets you choose whether a particular website is accessed directly, blocked, or sent through the Usque connection. Leave the defaults alone unless you need a change.
 
-## 1. Add a custom rule
+## Add a rule for a website
 
-Open **Settings → Bypass settings → Custom routing rules**. Add an entry or
-use **Paste rules**, with one domain, IP or CIDR per line. Select the action
-for the entry or batch, then choose **Apply changes**:
+1. Open **Settings → Bypass settings → Custom routing rules**.
+2. Add a domain name, such as example.com. Enter only the domain, without https://, a path or a port.
+3. Choose an action:
+   - **Direct:** try to reach it without using the Usque connection.
+   - **Block:** block access.
+   - **Through Usque:** use Usque's current connection.
+4. Choose **Apply changes** and read the result. Reconnect if the page asks you to.
+5. Reopen the site in a browser using Usque and check the result.
 
-| Action | Intended path | Example |
-| --- | --- | --- |
-| Direct (DIRECT) | Protected TCP/UDP direct egress outside the tunnel | `example.com` to bypass WARP and the chain for this name and its subdomains |
-| Block (REJECT) | Refuse matching destinations | `ads.example.com` to block that subdomain |
-| Through Usque (PROXY) | Current tunnel and selected chain exit | `service.example.com` to override a broader direct rule or an Ads match |
+For example, you can send example.com directly while blocking ads.example.com; the more specific name takes priority. Conflicting actions for the same target cannot be saved together.
 
-These are fictional targets for explaining rules. Enter the target alone and
-choose its action in the UI; do not paste an action prefix, URL, path, port,
-wildcard or regular expression into the target field.
+Direct is a path preference and does not guarantee that a failed direct attempt can never use the Usque connection. Block does not use another path. Direct rules still apply when you use another exit or scene.
 
-More-specific domains and longer IP prefixes win; list order does not matter.
-For example, a `REJECT ads.example.com` rule can coexist with a broader
-`DIRECT example.com`. Conflicting actions for an identical normalized target
-prevent saving. Correct the highlighted rows; identical rules are merged.
-An explicit IP REJECT still blocks that connection address even when a domain
-exception permits the name.
+## Block ads
 
-After editing custom rules, read the apply result and pending message, and reconnect when required. Saving a rule does not
-prove it is active. Country, LAN and DNS changes also follow their apply and
-reconnect requirements. See the [v0.3.3 routing reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/ROUTING.md).
+In **Settings → Bypass settings**, enable **Ad and tracker blocking** and apply. The first use downloads rules. If that fails, check the page status and retry; turning on the switch alone does not mean blocking is working.
 
-DIRECT is a routing preference, not a guarantee that a failed direct attempt
-will never use the tunnel. The release retains its protected tunnel fallback
-for applicable failures; a known unavailable physical address family fails
-locally. REJECT does not fall back to another route.
+If a site is blocked by mistake, add a **Through Usque** rule for it, apply it and reopen the site. Choose **Direct** only if you want the site to avoid the Usque connection.
 
-![Choose Direct, Block or Through Usque for each target; more-specific rules take priority.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/routing-en.png)
+## Send a country or region directly
 
-Choose Direct, Block or Through Usque for each target; more-specific rules take priority.
+To try accessing destinations in a particular country or region directly, open **Bypass settings → Countries**, download the needed rules, turn on that country and apply. Downloading alone does not enable the choice. Check the page status and reconnect if asked. Destinations that cannot be identified continue to use Usque.
 
-## 2. Enable country direct rules or LAN access
+## Reach devices at home
 
-Under **Bypass settings → Countries**, download the desired country's GeoIP
-data, enable its switch and apply. Country GeoSite domain categories are
-optional; without them, IP targets still use GeoIP but there is no country
-domain match. Unknown destinations keep the tunnel route. Downloading data
-alone does not enable a country. Missing/corrupt required data prevents use;
-a failed update keeps the last valid cache.
+To reach a printer or other device on the same network, open **Settings → Advanced network settings → Routing & protection → Allow local network**, apply, and reconnect if asked. This does not automatically allow other devices to use your local proxy.
 
-For local devices, open **Settings → Advanced network settings → Routing &
-protection → Allow local network**, then apply and reconnect when requested.
-This selects a direct path to local-network destinations across supported
-outputs. It does not expose your local proxy listener to other devices.
-Explicit routing rules and Ads still take priority for traffic entering Usque.
+## What is DNS, and should I change it?
 
-## 3. Enable Ads or add an exception
+DNS is the service that looks up an address for a website name. New users usually do not need to change it.
 
-Under Bypass settings, turn on **Ad and tracker blocking**, then apply.
-Missing rules download and validate automatically. If the first download fails,
-the preference can be saved while blocking remains inactive; read the status
-and use **Retry**. **Rule details** shows sources, times and **Update now**.
+Direct rules use the current network's DNS by default, so its provider may see the website names being looked up. If this matters to you, choose an encrypted option under **Settings → Advanced network settings → Direct DNS**, fill in the provider's details and apply. Read the [Direct DNS guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/encrypted-direct-dns.md) first.
 
-While enabled, the app checks for updates at the relevant startup/connection
-events when due, every seven days after success; failed checks retry after an
-hour. It does not wake a closed app. Ads maintenance updates GeoSite, not country
-GeoIP. Valid Ads changes apply to new requests without reconnecting; established
-flows and applications' DNS caches are not forcibly cleared.
+**WARP DNS**, under **Settings → Advanced network settings → WARP DNS**, controls lookups using WARP. Another exit may have its own DNS settings; changing WARP DNS does not change those.
 
-For a false positive, add a custom **PROXY** domain rule to keep the site in the
-tunnel, or **DIRECT** if you intentionally want direct access. Apply that custom
-rule using the normal v0.3.3 flow. A domain exception does not override an explicit
-IP rejection. An unavailable Ads ruleset is not proof that blocking is active.
-
-## 4. Choose the DNS setting for the path
-
-| DNS setting | Location | Controls |
-| --- | --- | --- |
-| Direct DNS | **Settings → Advanced network settings → Direct DNS** | Names matched by country/custom-domain DIRECT rules; System is the default and sends matching queries outside the VPN |
-| WARP DNS | **Settings → Advanced network settings → WARP DNS** | WARP tunnel DNS and chain-underlay hostname queries; Plain DNS, DoH or DoT |
-| Final chain exit DNS | The selected chain configuration/provider | Final-exit queries; changing WARP DNS does not replace this policy |
-
-![Configure WARP DNS and Direct DNS separately; enter the DoH URL, then Apply changes.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/dns-en.png)
-
-Configure WARP DNS and Direct DNS separately; enter the DoH URL, then Apply changes.
-
-For encrypted **Direct DNS**, choose DoH or DoT, fill in your provider's fields,
-then apply. DoH needs a full HTTPS URL, such as
-`https://cloudflare-dns.com/dns-query`. DoT needs a certificate name such as
-`one.one.one.one` and port `853`. Both require 1–8 bootstrap IPs belonging to
-that resolver, such as `1.1.1.1` and `2606:4700:4700::1111` for Cloudflare.
-New encrypted drafts prefill Cloudflare; existing values are retained. The
-default stays System until you select and apply another mode. The encrypted
-provider sees the names; connection failure does not fall back to plaintext.
-See the [Direct DNS field guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/encrypted-direct-dns.md).
-
-For **WARP DNS**, select Plain DNS, DoH or DoT and **Apply changes**. Changing
-DNS on an established session reconnects it. Local proxies normally resolve
-through the current exit; older saved local/server DNS overrides keep their
-behavior. The Proxy page no longer provides DNS settings. See
-[WARP DNS](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/WARP_DNS.md).
-
-For **HTTP/SOCKS5 chain exits**, the default is verified Cloudflare DoH through
-that proxy; explicit custom/non-default inherited DNS retains TCP. This is a
-final-exit policy, not a physical-DNS fallback. See
-[chain DNS choices](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口).
-
-Apps using their own encrypted DNS can hide names from Usque, leaving IP rules
-to classify captured traffic. These controls are not a system-wide firewall.
-Test with a fresh request and follow [Troubleshooting](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades)
-if settings are pending or DNS fails.
+Make a new request after applying changes. Some apps handle website names themselves, so domain rules may not apply as expected. If a problem starts after a change, undo that change and see [Common problems](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades). More details are in the [routing reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/ROUTING.md).

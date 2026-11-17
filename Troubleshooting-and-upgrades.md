@@ -1,97 +1,46 @@
-# Troubleshooting and upgrades
+# Common problems and updates
 
-[Wiki Home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)
+[Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)
 
-Applies to **Usque v0.3.3 official release**. Start by identifying the installed
-version, platform, output mode, selected chain and exact sanitized error.
+This guide covers Usque v0.3.5. When a problem occurs, note your device, Usque version and the error shown on screen.
 
-## 1. Find the failing stage
+## I cannot connect
 
-| Symptom | Check next |
-| --- | --- |
-| Ordinary WARP will not connect | Confirm account setup completed, keep endpoint/transport Automatic for the initial test and read the connection error. Inspect local diagnostics; if comparing H3 with H2, explicitly apply and reconnect. |
-| WARP connects but the chain fails | Inspect the chain's Current connection and inline error. A saved configuration is not a live exit. Confirm the selected source, account and server, apply the selection and use a compatible transport. WireGuard/Proton do not support L4. |
-| Connected but the browser shows the usual ISP | Check whether VPN/TUN is enabled, the browser uses the local proxy in proxy-only mode, Android includes the browser, and the test destination is not DIRECT. Use a fresh request. |
-| An IP works but names fail | Check the DNS setting for the relevant path: Direct DNS, WARP DNS or final chain DNS. For imported WireGuard, preserve the provider's DNS, addresses and AllowedIPs. Do not remove DNS to force physical-network fallback. |
-| Android selected apps work but other apps cannot connect | With Per-app proxy on, only checked apps use VPN. With system Block connections without VPN, unchecked apps are blocked. Newly installed apps need selection. |
-| Saved settings are not active | Read the pending/apply result and reconnect when requested. |
-| Proton verification cannot open or complete | Check the inline error and compatible WebView2/WebKitGTK/system WebView. Guest rejection, bad credentials and rate limits are separate from network failure; see the native Proton guide. |
-| Linux cannot access credentials or the service | Unlock the session Secret Service keyring, check required packages, use Install/Repair service when offered and restart Usque; see Linux setup. |
+1. Check that the device itself can go online and that your WARP account is ready under **Profiles → Manage accounts**.
+2. For the first attempt, keep the default connection settings. If you enabled chain proxy, turn it off and apply, then check whether ordinary WARP works.
+3. Read the error on Home or the relevant page. If a settings result is unconfirmed, choose **Refresh status** before retrying; do not submit the same action repeatedly.
+4. If needed, open **Settings → Tools → Network quality → Run network diagnostics** and read the results. Standard checks read local state. Deep checks send test requests after you confirm, and can be cancelled.
 
-Follow [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start),
-[Routing and DNS](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS),
-[native Proton](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN)
-or [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup)
-for the corresponding steps. L4 is experimental TCP proxy mode; Auto never
-selects it, and ordinary UDP is unavailable without the supported OpenVPN TCP chain.
+## Connected, but an app cannot go online
 
-If **Unable to confirm whether network settings have taken effect** appears,
-use **Refresh status**. This is local settings confirmation, not a website
-reachability result. Refresh does not repeat a save or reconnect. If the warning
-persists, follow its quit/reopen guidance and check settings; do not assume the
-lost operation succeeded. See [settings confirmation](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/NETWORK_SETTINGS.md#unconfirmed-settings--设置结果未确认).
+- On **Proxy**, check that the VPN/TUN or local proxy you need is enabled.
+- If using only a local proxy, check that the app has the correct address and port. Mac users can follow [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup).
+- On Android, include the app if per-app selection is on. If “Block connections without VPN” is enabled in Android, unselected apps cannot go online.
+- Check for direct or blocking rules. After a change, read the apply result and reopen the site.
+- When using Proton or another exit, check **Current connection** and errors on the chain proxy page. WARP being connected does not mean the other exit is connected.
 
-## 2. Run Network Doctor
+## Keep Android apps blocked after the VPN ends
 
-1. Open **Settings → Tools → Network quality → Run Network Doctor**. Home has no
-   Doctor shortcut in this release. Standard checks open Diagnostics.
-2. Read each finding and suggested next step. Standard checks read local state
-   without external requests or network-setting mutations.
-3. For additional reachability checks, wait for completion, select **Deep**, then
-   **Start diagnostics**. Review and confirm the described external requests
-   before **Run deep checks**; cancel if you do not want them.
-4. Use **Export diagnostic bundle** to review and save a local report. Nothing
-   uploads automatically. Review its contents before sharing selected details.
+The in-app protection cannot keep working after the VPN process ends. To keep blocking connections without a VPN, enable both **Always-on VPN** and **Block connections without VPN** in Android's system settings. You can open them from Usque's **Settings → Connection & protection → Open Always-on VPN settings**. System prompts may differ by device.
 
-**Unavailable**, **skipped** and **unknown** are not passes or zero measurements.
-HTTP/2 loss and PMTU are unavailable. Deep QUIC probing is skipped while a
-connection is active/starting/stopping or a safe disconnected state is unknown.
-See [Network Doctor](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/network-doctor.md).
+System blocking can also prevent apps outside the VPN from going online. A local proxy alone does not provide a system-wide VPN kill switch.
 
-![Diagnostics puts the problems first; expand a finding to see its explanation and suggested action.](https://raw.githubusercontent.com/wiki/GeorgeXie2333/usque-app/images/v0.3.3/diagnostics-en.png)
+## Back up before updating
 
-Diagnostics puts the problems first; expand a finding to see its explanation and suggested action.
+On first launch, v0.3.5 updates older settings. Afterwards, v0.3.4 and earlier cannot read those settings directly; reinstalling an older version does not restore them. The Windows installer also rejects downgrades.
 
-## 3. Upgrade and plan backups
+If you may need to go back, back up the old installation and user data, including system-protected account information, before updating. Ask the maintainer about restoration for your device. A copied settings file, diagnostic export or WARP Secret export is not a complete backup. Do not edit version fields or delete recovery records to force an older version to start.
 
-Download only [verified official packages](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3).
-In-app updates require confirmation before download and installation. Windows
-uses its platform installer, Android requests installer approval, and Linux
-requires the same architecture/format and verified signed manifest.
+Once you have arranged any needed backup, use the in-app update or choose a matching official package from the [v0.3.5 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5). Verify the file and signature using the [installation instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing), then follow the prompts. An update may briefly disconnect you. On Linux, keep the same installation format.
 
-**v0.3.3 uses configuration schema 26.** v0.3.1 uses 24, v0.3.0 uses 23 and
-v0.2.9 uses 21. Newer configuration is saved on first launch; v0.3.1 and older
-cannot read it. Windows recovery journal version 6 also has compatibility
-limits. Windows installer downgrades are rejected, with no reverse migration.
+## Installation or removal fails
 
-If you may need an older version, arrange a complete backup of the old
-installation and user data, including platform-protected credentials, before
-upgrading, and ask the maintainer for device-specific restoration guidance.
-A copied config, diagnostic bundle or WARP Secret export is not a complete
-backup. Reinstalling an older package does not undo migration. Do not edit
-`schema_version` or delete recovery records to bypass compatibility checks.
-See [configuration compatibility](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md#configuration-compatibility-when-upgrading).
+- If the file or signature does not match, do not continue or disable system security features to bypass the warning.
+- Windows removal normally keeps personal data unless you explicitly choose to delete it. Android removal deletes app data. On Linux, deleting the AppImage does not remove an installed background service.
+- If removal or network restoration fails, keep the error and recovery records. Do not delete services, network settings or recovery records yourself. See the [installation and removal instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md).
 
-## 4. Handle installation or recovery errors
+## Get help
 
-- **Windows publisher warning:** pre-1.0 packages use the fixed project
-  self-signed identity. Verify the package hash and certificate SHA-256 against
-  the release. Do not disable antivirus/firewall or import a certificate merely
-  to hide the warning. A mismatched file or signer must not be used.
-- **Adapter remains after disconnect:** Windows retains it for reuse; full app
-  exit starts removal. An explicit removal/recovery error needs investigation.
-- **Recovery or uninstall fails:** keep the error and recovery records. Do not
-  delete services, adapters, journals, routes or firewall state to force removal.
-  If v0.2.4 cannot uninstall, the installation guide describes upgrading with a
-  verified v0.2.5-or-later official package before retrying removal.
-- **Data retention:** Windows removal keeps personal data unless its explicit
-  delete-data option is selected; Linux packages also preserve it. Android
-  uninstall removes app-private data and Keystore entries. Secret exports
-  cannot be reimported into Usque after reinstalling.
+Search existing [Issues](https://github.com/GeorgeXie2333/usque-app/issues) first. Include the device, version, whether you use VPN or a local proxy, the steps and an error message you have reviewed.
 
-Full steps are in [Installation and removal](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/docs/INSTALLATION.md).
-For ordinary bugs, search [Issues](https://github.com/GeorgeXie2333/usque-app/issues)
-and share only the version, platform, output/chain and sanitized error or
-selected reviewed evidence. Never publish raw bundles, credentials or private
-configurations. Suspected leaks and vulnerabilities go through the private
-[security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.3/SECURITY.md).
+Diagnostic bundles are saved locally and are not uploaded automatically. Review them before sharing. Never post passwords, private keys, complete VPN configurations, verification details or raw diagnostic bundles. Report suspected privacy leaks or security problems privately using the [security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/SECURITY.md).
