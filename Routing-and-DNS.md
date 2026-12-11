@@ -2,12 +2,12 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS-zh-CN)
 
-This guide covers Usque v0.3.5. Routing lets you choose whether a particular website is accessed directly, blocked, or sent through the Usque connection. Leave the defaults alone unless you need a change.
+This guide covers Usque v0.4.0. Routing lets you choose whether a particular website is accessed directly, blocked, or sent through the Usque connection. Leave the defaults alone unless you need a change.
 
 ## Add a rule for a website
 
 1. Open **Settings → Bypass settings → Custom routing rules**.
-2. Add a domain name, such as example.com. Enter only the domain, without https://, a path or a port.
+2. Add a domain name, such as `example.com`. Enter only the domain, without `https://`, a path or a port.
 3. Choose an action:
    - **Direct:** try to reach it without using the Usque connection.
    - **Block:** block access.
@@ -15,9 +15,15 @@ This guide covers Usque v0.3.5. Routing lets you choose whether a particular web
 4. Choose **Apply changes** and read the result. Reconnect if the page asks you to.
 5. Reopen the site in a browser using Usque and check the result.
 
-For example, you can send example.com directly while blocking ads.example.com; the more specific name takes priority. Conflicting actions for the same target cannot be saved together.
+For example, you can send `example.com` directly while blocking `ads.example.com`. The more specific name takes priority. Conflicting actions for the same target cannot be saved together.
 
 Direct is a path preference and does not guarantee that a failed direct attempt can never use the Usque connection. Block does not use another path. Direct rules still apply when you use another exit or scene.
+
+## Search a long list and check when a rule takes effect
+
+You can save up to **4,096 domain rules** and **4,096 IP address or network rules**. All targets together can use up to 384 KiB after normalization. Lists with over 50 rules have a search field and show 100 entries at a time.
+
+On a stable connection, applying a custom rule changes new traffic as soon as the page confirms it. For example, an existing download can keep its old path while a fresh connection follows your new rule. If the page reports a pending change, follow its prompt before checking again. On Android, these rules only apply to apps using Usque. [Choose which Android apps use the VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN)
 
 ## Block ads
 
@@ -37,8 +43,8 @@ To reach a printer or other device on the same network, open **Settings → Adva
 
 DNS is the service that looks up an address for a website name. New users usually do not need to change it.
 
-Direct rules use the current network's DNS by default, so its provider may see the website names being looked up. If this matters to you, choose an encrypted option under **Settings → Advanced network settings → Direct DNS**, fill in the provider's details and apply. Read the [Direct DNS guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/encrypted-direct-dns.md) first.
+Direct rules use the current network's DNS by default, so its provider may see the website names being looked up. If this matters to you, choose an encrypted option under **Settings → Advanced network settings → Direct DNS**, fill in the provider's details and apply. Read the [Direct DNS guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/encrypted-direct-dns.md) first.
 
 **WARP DNS**, under **Settings → Advanced network settings → WARP DNS**, controls lookups using WARP. Another exit may have its own DNS settings; changing WARP DNS does not change those.
 
-Make a new request after applying changes. Some apps handle website names themselves, so domain rules may not apply as expected. If a problem starts after a change, undo that change and see [Common problems](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades). More details are in the [routing reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/ROUTING.md).
+Make a new request after applying changes. Some apps handle website names themselves, so domain rules may not apply as expected. If a problem starts after a change, undo that change and see [Common problems](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades). More details are in the [routing reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/ROUTING.md).

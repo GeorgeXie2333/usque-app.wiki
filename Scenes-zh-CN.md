@@ -2,7 +2,7 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Scenes) · **简体中文**
 
-本页适用于 Usque v0.3.5。场景可以保存一组常用连接选择，例如一组只使用 WARP，另一组使用你已经准备好的其他出口。
+本页适用于 Usque v0.4.0。场景可以保存一组常用连接选择，例如一组只使用 WARP，另一组使用你已经准备好的其他出口。
 
 ## 新建场景
 
@@ -20,10 +20,14 @@
 
 要编辑、复制或删除场景，请打开该场景一行的菜单。删除场景会保留当前网络设置。
 
+## 让场景跟随端点订阅
+
+在场景编辑器中，将端点设为 **端点订阅**，选择与场景账号类型匹配的列表。例如，“工作”场景可以选用“办公室”订阅。在首页切换“办公室”里的端点，“工作”就会跟随新地址。改用另一份订阅时，场景可能会标记为已修改。如果订阅已被删除，请编辑场景并重新选择可用订阅。[添加和切换端点订阅](https://github.com/GeorgeXie2333/usque-app/wiki/Endpoint-subscriptions-zh-CN)
+
 ## 场景不会改变所有设置
 
-场景可记住账号选择和是否使用其他出口，但 VPN／代理开关、广告拦截、分流、DNS 和 Android 分应用选择仍由设备共用。切换场景不会在 Mac 上开启不可用的系统 VPN。
+场景可记住账号选择和是否使用其他出口，但 VPN／代理开关、广告拦截、分流、DNS 和 Android 分应用选择仍由设备共用。在 Mac 上使用系统级 VPN 时，要安装后台服务，再单独开启虚拟网卡。[Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)
 
 “已选择”或“已保存”不一定表示当前连接已经切换。请查看页面上的应用结果；如果提示结果待确认，先点击刷新，再决定是否重试。Android 首次使用 VPN 可能需要先断开当前连接，选择场景，再连接并同意系统授权。
 
-更多细节见[场景说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/SCENARIOS.md)。
+更多细节见[场景说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/SCENARIOS.md)。

@@ -2,22 +2,28 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Routing-and-DNS) · **简体中文**
 
-本页适用于 Usque v0.3.5。分流就是为指定网站选择“直接访问”“拦截”或“使用 Usque 连接”。如果没有特别需要，先保持默认设置即可。
+本页适用于 Usque v0.4.0。分流就是为指定网站选择“直接访问”“拦截”或“使用 Usque 连接”。如果没有特别需要，先保持默认设置即可。
 
 ## 给网站添加一条规则
 
 1. 打开**设置 → 分流设置 → 自定义分流规则**。
-2. 添加一个网站域名，例如 example.com。只填写域名，不要带 https://、网址后面的路径或端口。
+2. 添加一个网站域名，例如 `example.com`。只填写域名，省略 `https://`、路径和端口。
 3. 选择需要的动作：
-   - **直连：**尝试不经过 Usque 的连接访问。
-   - **拦截：**阻止访问。
-   - **代理：**使用 Usque 当前连接访问。
+   - 选择 **直连** 会尝试不经过 Usque 的连接访问。
+   - 选择 **拦截** 会阻止访问。
+   - 选择 **代理** 会使用 Usque 当前连接访问。
 4. 点击**应用修改**，阅读结果；如果页面要求重新连接，请按提示操作。
 5. 在使用 Usque 的浏览器中重新打开网站，检查结果。
 
-例如，可以为 example.com 设置直连，再为 ads.example.com 设置拦截；更具体的域名规则优先。同一个目标不能同时保存互相冲突的动作。
+例如，可以为 `example.com` 设置直连，再为 `ads.example.com` 设置拦截；更具体的域名规则优先。同一个目标不能同时保存互相冲突的动作。
 
 直连是路径选择，并不保证失败时绝不会通过 Usque 连接；拦截则不会改用其他路径。使用其他出口或场景时，已设置的直连规则仍然有效。
+
+## 搜索规则与检查生效时间
+
+可保存最多 **4,096 条域名规则**和 **4,096 条 IP 地址或网段规则**。所有目标规范化后的总长度上限为 384 KiB。列表超过 50 条时会出现搜索框，每次显示 100 条。
+
+连接稳定时，应用自定义规则并收到成功提示后，新连接就会按新规则处理。例如，正在下载的文件可以继续走旧路径，而新建的连接会用新规则。如果界面提示待应用，请先按提示操作，再检查结果。在 Android 上，只有经过 Usque 的应用才会受这些规则影响。[选择哪些 Android 应用使用 VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN-zh-CN)
 
 ## 开启广告拦截
 
@@ -37,8 +43,8 @@
 
 DNS 可以理解为将网站名称转换为地址的查询服务。新用户通常不需要更改。
 
-直连规则默认使用当前网络的 DNS，当前网络的服务商可能看到这些网站名称。如有隐私要求，可在**设置 → 高级网络设置 → 直连 DNS**中选择加密方式，按服务商提供的信息填写并应用。更改前请查看[直连 DNS 说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/encrypted-direct-dns.md)。
+直连规则默认使用当前网络的 DNS，当前网络的服务商可能看到这些网站名称。如有隐私要求，可在**设置 → 高级网络设置 → 直连 DNS**中选择加密方式，按服务商提供的信息填写并应用。更改前请查看[直连 DNS 说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/encrypted-direct-dns.md)。
 
 **WARP DNS**控制使用 WARP 的查询，位置在**设置 → 高级网络设置 → WARP DNS**。如果还使用了其他出口，该出口可能有自己的 DNS 设置；更改 WARP DNS 不会替它修改。
 
-规则或设置应用后，请重新发起请求。某些应用自己处理网站名称，可能不会按域名规则工作。遇到问题可先撤回刚才的修改，再查看[常见问题](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)；更多说明见[分流参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/ROUTING.md)。
+规则或设置应用后，请重新发起请求。某些应用自己处理网站名称，可能不会按域名规则工作。遇到问题可先撤回刚才的修改，再查看[常见问题](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)；更多说明见[分流参考](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/ROUTING.md)。

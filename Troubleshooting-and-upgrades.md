@@ -2,7 +2,17 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)
 
-This guide covers Usque v0.3.5. When a problem occurs, note your device, Usque version and the error shown on screen.
+This guide covers Usque v0.4.0. When a problem occurs, note your device, Usque version and the error shown on screen.
+
+## Back up before updating
+
+If you are upgrading from v0.3.5, take a backup **before the first launch of v0.4.0**. The first launch converts your settings from format 28 to 30. To return to v0.3.5, you need the backup made with that version. Windows also rejects installer downgrades.
+
+1. Back up the old installation and your user data, including the credentials protected by your operating system. If you need a way back, confirm the restore procedure for your device with the maintainer before updating.
+2. A `config.json` export can move one WARP account. Keep a full backup for settings, other accounts and recovery records. A diagnostic bundle also cannot restore the installation. [Move a WARP account](https://github.com/GeorgeXie2333/usque-app/wiki/WARP-account-transfer)
+3. Use the in-app update or choose the matching package from the [v0.4.0 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.0). For a manual update, verify the file and signer. On Linux use the same package format. Allow for a brief disconnection during the update. [Upgrade compatibility](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#configuration-compatibility-when-upgrading)
+
+If the update fails, keep the data and recovery records. Changing a version field or deleting a recovery record can make restoration harder.
 
 ## I cannot connect
 
@@ -15,9 +25,9 @@ This guide covers Usque v0.3.5. When a problem occurs, note your device, Usque v
 
 - On **Proxy**, check that the VPN/TUN or local proxy you need is enabled.
 - If using only a local proxy, check that the app has the correct address and port. Mac users can follow [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup).
-- On Android, include the app if per-app selection is on. If “Block connections without VPN” is enabled in Android, unselected apps cannot go online.
+- On Android, check which apps are included in the active VPN mode. If **Block connections without VPN** is enabled, Android blocks unchecked apps in **Proxy only selected apps** and checked apps in **Bypass selected apps**. [Android per-app VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN)
 - Check for direct or blocking rules. After a change, read the apply result and reopen the site.
-- When using Proton or another exit, check **Current connection** and errors on the chain proxy page. WARP being connected does not mean the other exit is connected.
+- For Proton or VPN Gate, check the selected server under **Current connection** on the chain proxy page. If VPN Gate disconnects, review the error and try another server. [Choose a VPN Gate exit](https://github.com/GeorgeXie2333/usque-app/wiki/VPN-Gate)
 
 ## Keep Android apps blocked after the VPN ends
 
@@ -25,22 +35,15 @@ The in-app protection cannot keep working after the VPN process ends. To keep bl
 
 System blocking can also prevent apps outside the VPN from going online. A local proxy alone does not provide a system-wide VPN kill switch.
 
-## Back up before updating
-
-On first launch, v0.3.5 updates older settings. Afterwards, v0.3.4 and earlier cannot read those settings directly; reinstalling an older version does not restore them. The Windows installer also rejects downgrades.
-
-If you may need to go back, back up the old installation and user data, including system-protected account information, before updating. Ask the maintainer about restoration for your device. A copied settings file, diagnostic export or WARP Secret export is not a complete backup. Do not edit version fields or delete recovery records to force an older version to start.
-
-Once you have arranged any needed backup, use the in-app update or choose a matching official package from the [v0.3.5 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5). Verify the file and signature using the [installation instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing), then follow the prompts. An update may briefly disconnect you. On Linux, keep the same installation format.
-
 ## Installation or removal fails
 
 - If the file or signature does not match, do not continue or disable system security features to bypass the warning.
-- Windows removal normally keeps personal data unless you explicitly choose to delete it. Android removal deletes app data. On Linux, deleting the AppImage does not remove an installed background service.
-- If removal or network restoration fails, keep the error and recovery records. Do not delete services, network settings or recovery records yourself. See the [installation and removal instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md).
+- **Windows.** Uninstall keeps personal data unless you choose to delete it. If Usque reports that it could not remove its firewall rules, removal stops. Keep the error and recovery records and use the uninstall window’s details when reporting the problem. Some other cleanup can finish after a restart or a later reinstall. [Windows uninstall](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#uninstall)
+- **Android.** Uninstall removes the app’s private data and credentials. Export an account beforehand if you want to import it again. On Linux, an installed AppImage background service must be removed separately. [Move a WARP account](https://github.com/GeorgeXie2333/usque-app/wiki/WARP-account-transfer) · [Linux setup](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup)
+- If removal or network restoration fails, keep the error and recovery records. Do not delete services, network settings or recovery records yourself. See the [installation and removal instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md).
 
 ## Get help
 
 Search existing [Issues](https://github.com/GeorgeXie2333/usque-app/issues) first. Include the device, version, whether you use VPN or a local proxy, the steps and an error message you have reviewed.
 
-Diagnostic bundles are saved locally and are not uploaded automatically. Review them before sharing. Never post passwords, private keys, complete VPN configurations, verification details or raw diagnostic bundles. Report suspected privacy leaks or security problems privately using the [security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/SECURITY.md).
+Diagnostic bundles are saved locally and are not uploaded automatically. Review them before sharing. Never post passwords, private keys, complete VPN configurations, verification details or raw diagnostic bundles. Report suspected privacy leaks or security problems privately using the [security policy](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/SECURITY.md).

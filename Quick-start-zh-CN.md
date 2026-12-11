@@ -2,40 +2,40 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start) · **简体中文**
 
-本教程适用于 Usque v0.3.5。建议先完成普通 WARP 连接，再尝试其他功能。
+本教程适用于 Usque v0.4.0。建议先完成普通 WARP 连接，再尝试其他功能。
 
 ## 1. 下载并安装
 
-1. 打开 [v0.3.5 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5)，展开页面中的 **Assets**（下载文件）。
+1. 打开 [v0.4.0 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.0)，展开页面中的 **Assets**（下载文件）。
 2. 选择适合设备的文件：
-   - **Windows：**大多数普通 64 位电脑选择名称含 windows-x64-v2 的 EXE；ARM 电脑选择 windows-arm64 EXE。手动安装请选择 EXE。
-   - **Mac：**Apple 芯片选择 macos-arm64 DMG，Intel 芯片选择 macos-x86_64 DMG。可通过苹果菜单的“关于本机”查看芯片。
-   - **Linux：**Ubuntu／Debian 通常选择 deb，Fedora 通常选择 rpm；也可选 AppImage。先阅读 [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
-   - **Android／Android TV：**选择适合设备的 APK；不确定时选 android-universal APK。
-3. 安装前按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/INSTALLATION.md#verify-before-installing)核对下载文件和签名。核对不一致时不要安装。
+   - 在 **Windows** 上，大多数普通 64 位电脑选择名称含 windows-x64-v2 的 EXE；ARM 电脑选择 windows-arm64 EXE。手动安装请选择 EXE，MSI 由应用内更新使用。
+   - 在 **Mac** 上，Apple 芯片选择 macos-arm64 DMG，Intel 芯片选择 macos-x86_64 DMG。可通过苹果菜单的“关于本机”查看芯片。
+   - 在 **Linux** 上，Ubuntu／Debian 通常选择 deb，Fedora 通常选择 rpm；也可选 AppImage。先阅读 [Linux 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Linux-setup-zh-CN)。
+   - 在 **Android 或 Android TV** 上，选择适合设备的 APK；不确定时选 android-universal APK。
+3. 安装前按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#verify-before-installing)核对下载文件和签名。核对不一致时不要安装。
 4. 打开下载的文件，按系统提示安装。Windows 需要管理员许可；Android 可能询问是否允许浏览器或文件管理器安装应用。Mac 的详细步骤见 [Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)。
 
 ## 2. 设置 WARP 账号
 
 1. 打开 Usque，阅读并确认初次使用的提示。
-2. 按引导注册个人版 WARP 账号。没有 WARP 许可证密钥也可以继续；有密钥时可按提示填写。
+2. 注册个人版 WARP 账号，有许可证密钥时可一并填写。如果已有来自可信来源的账号文件，选择 **导入 config.json**。[迁移 WARP 账号](https://github.com/GeorgeXie2333/usque-app/wiki/WARP-account-transfer-zh-CN)
 3. 如果设置中断，先使用页面提供的**检查结果**或**继续使用已保存账号**，再决定是否重试。不要连续重复注册。
 4. 完成后可从**配置 → 账号管理**查看或管理账号。一次连接使用一个 WARP 账号。
 
-账号信息保存在本机。导出的 WARP 登录信息目前不能重新导入 Usque，因此不能把它当作完整备份。
+导出文件以明文保存单个账号的凭据。如果是在旧设备上升级，并希望以后可以退回旧版，请先[备份现有安装和用户数据](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN#升级前先备份)。
 
 ## 3. 选择让应用如何联网
 
 打开**代理**，检查需要的开关：
 
-- **Windows／Linux：**在**本机流量**中开启**虚拟网卡**，让设备流量按你的设置使用连接。
-- **Android：**在**本机流量**中开启 **VPN**。首次连接时系统会询问是否允许，授权可能断开另一个 VPN。
-- **Mac：**正式版没有系统 VPN。开启 **SOCKS5 代理**或 **HTTP 代理**，并在需要使用的应用中填写代理地址。参见 [Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)。
-- **只想让个别应用使用连接：**开启对应的 **SOCKS5 代理**或 **HTTP 代理**，再到该应用的网络设置中填写地址。默认地址分别是 127.0.0.1:1080 和 127.0.0.1:8080；如果你改过端口，请使用页面显示的值。
+- 在 **Windows 或 Linux** 上，从 **本机流量** 开启 **虚拟网卡**，让设备流量按你的设置使用连接。
+- 在 **Android** 上，从 **本机流量** 开启 **VPN**。首次连接时系统会询问是否允许，授权可能断开另一个 VPN。
+- **Mac** 可以在首次引导或 **设置 → macOS 后台服务** 中安装服务，再开启 **虚拟网卡** 使用系统级 VPN。要用系统代理，请同时开启 **HTTP 代理** 和 **系统代理**。[Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)
+- 如果只想让个别应用使用连接，开启对应的 **SOCKS5 代理**或 **HTTP 代理**，再到该应用的网络设置中填写地址。默认地址分别是 127.0.0.1:1080 和 127.0.0.1:8080；如果你改过端口，请使用页面显示的值。
 
 本地代理只影响使用它的应用。所有开关都关闭时，Usque 即使显示已连接，也不会为应用提供联网入口。
 
-Android 的**分应用代理**开启后，只有选中的应用使用 VPN；新安装的应用需要手动勾选。如果 Android 同时开启了“屏蔽未使用 VPN 的所有连接”，未选中的应用会无法联网。
+Android 可让所有应用使用 VPN，也可仅代理或绕过选中的应用。启用系统的 **屏蔽未使用 VPN 的所有连接** 后，VPN 以外的应用将无法联网。[选择哪些 Android 应用使用 VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN-zh-CN)
 
 ## 4. 连接并检查
 
@@ -49,7 +49,8 @@ Android 的**分应用代理**开启后，只有选中的应用使用 VPN；新�
 ## 5. 接下来
 
 - 想记住不同的连接选择？试试[场景](https://github.com/GeorgeXie2333/usque-app/wiki/Scenes-zh-CN)。
+- 想测试 WARP 端点并在首页切换？打开[端点订阅](https://github.com/GeorgeXie2333/usque-app/wiki/Endpoint-subscriptions-zh-CN)。
 - 想在 WARP 之后使用 Proton VPN？先读[导入 Proton 配置](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)。
 - 连接失败或设置没有生效？查看[常见问题与升级](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN)。
 
-首次使用时保留自动设置即可。v0.3.5 可调整**设置 → 高级网络设置 → MASQUE 多路复用连接数**：默认是 1，可设置为 1 至 8；修改后点击**应用修改**，当前连接会重新连接。更多连接可能占用更多资源，也不保证速度更快，不确定时保持默认值。
+首次使用时保留自动设置即可。如有需要，可调整**设置 → 高级网络设置 → MASQUE 多路复用连接数**：默认是 1，可设置为 1 至 8；修改后点击**应用修改**，当前连接会重新连接。更多连接可能占用更多资源，也不保证速度更快，不确定时保持默认值。

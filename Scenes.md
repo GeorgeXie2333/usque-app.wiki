@@ -2,7 +2,7 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Scenes-zh-CN)
 
-This guide covers Usque v0.3.5. A scene saves a set of connection choices, such as one for WARP and another for an exit you have already prepared.
+This guide covers Usque v0.4.0. A scene saves a set of connection choices, such as one for WARP and another for an exit you have already prepared.
 
 ## Create a scene
 
@@ -20,10 +20,14 @@ Selecting a scene while disconnected does not connect automatically. Return to H
 
 Use a scene row's menu to edit, duplicate or delete it. Deleting a scene keeps the current network settings.
 
+## Follow an endpoint subscription
+
+In the scene editor, choose **Subscription** for the endpoint and pick a list that matches the scene’s WARP account. For example, a *Work* scene can follow an *Office* subscription. When you change the endpoint within *Office* on Home, *Work* follows that endpoint. Switching to a different subscription may mark the scene as modified. If the subscription was deleted, edit the scene and select an available one. [Add and switch endpoint subscriptions](https://github.com/GeorgeXie2333/usque-app/wiki/Endpoint-subscriptions)
+
 ## What stays the same?
 
-Scenes can remember the account and whether to use another exit. VPN and proxy switches, ad blocking, routing, DNS and Android per-app selection are still shared device settings. A scene cannot turn on the unavailable system VPN on a Mac.
+Scenes can remember the account and whether to use another exit. VPN and proxy switches, ad blocking, routing, DNS and Android per-app selection are still shared device settings. On Mac, enable system-wide VPN separately after installing the background service. [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup)
 
 “Selected” or “Saved” does not always mean the running connection has switched. Check the result shown on the page; if it is unconfirmed, refresh before deciding whether to retry. On Android, first-time VPN permission may require you to disconnect, select the scene, then connect and approve the system prompt.
 
-For details, see the [scene reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.5/docs/SCENARIOS.md).
+For details, see the [scene reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/SCENARIOS.md).

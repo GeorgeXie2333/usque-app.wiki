@@ -2,12 +2,13 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN)
 
-This guide covers Usque v0.3.5. It uses a WireGuard configuration you download from Proton so apps using Usque go through WARP and then attempt to use Proton VPN. Existing direct rules and per-app choices still apply.
+This guide covers Usque v0.4.0. It uses a WireGuard configuration you download from Proton so apps using Usque go through WARP and then attempt to use Proton VPN. Existing direct rules and per-app choices still apply.
 
 ## Before you begin
 
 - Install Usque and set up a WARP account using [Quick start](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start). First make sure an ordinary connection works.
 - Have a Proton VPN account that can download a WireGuard configuration. Available servers depend on the account.
+- If you downloaded a Proton OpenVPN file instead, choose **OpenVPN** in **Proxy → Chain proxy** and import the file there. These steps use a WireGuard `.conf` file. [Chain proxy reference](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CHAIN_PROXY.md)
 - The configuration contains a private key. Keep it private; do not share the file or screenshots of it.
 
 ## 1. Download the configuration from Proton
@@ -34,7 +35,7 @@ Saving adds the configuration to the list; it does not connect. If checking fail
 4. If you were disconnected, return to Home and choose **Connect**.
 5. Wait for **Current connection** on the chain proxy page to show the chosen configuration, then open a website in an app using Usque.
 
-On Mac, configure the app to use a local proxy as described in [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup). On Android, include the browser in per-app selection if enabled.
+On Mac, use system-wide VPN after installing the background service, or configure the browser to use a local proxy. On Android, check that the test browser is included in the VPN. In **Bypass selected apps**, leave the browser unchecked. [Mac setup](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup) · [Android per-app VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN)
 
 You can also visit [ip.me](https://ip.me) in that browser to see the address shown for that request; the site receives the request. One check cannot verify other apps, DNS or protection after disconnection.
 
