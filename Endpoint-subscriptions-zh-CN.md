@@ -2,7 +2,9 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Endpoint-subscriptions) · **简体中文**
 
-端点是 Usque 连接 WARP 时使用的服务器地址。在 v0.4.0 中，可以把一组端点保存为订阅，在自己的设备上测试延迟，再从首页切换。
+端点是 Usque 连接 WARP 时使用的服务器地址。在 v0.4.1 中，可以把一组端点保存为订阅，在自己的设备上测试延迟，再从首页切换。
+
+要选择流量从哪个国家离开 WARP，请[在首页选择出口](https://github.com/GeorgeXie2333/usque-app/wiki/Choose-an-exit-zh-CN)。临时辅助节点不会改写已保存的端点。
 
 ## 添加订阅
 
@@ -26,4 +28,4 @@
 - **暂时无法刷新**：如果正在连接或重连，请等状态稳定后再试。Usque 只会通过当前允许的网络路径刷新。如果 Mac 正在使用系统 VPN，状态稳定后仍有此提示，可在正常断开、保护状态解除后再刷新。
 - **已不在最新订阅中**：来源方移除了这个端点。Usque 会保留当前使用的地址，直到你改选其他端点。想恢复先前的端点设置时，选择 **停用当前订阅**。
 
-[订阅格式与数量限制](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/ENDPOINT_SUBSCRIPTIONS.md)
+[订阅格式与数量限制](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/ENDPOINT_SUBSCRIPTIONS.md)

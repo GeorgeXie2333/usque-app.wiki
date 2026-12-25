@@ -2,7 +2,7 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN-zh-CN)
 
-On an Android phone, tablet or TV running Usque v0.4.0, **Settings → Per-app proxy** controls which apps use the device VPN. This choice is shared by your WARP accounts. Local HTTP and SOCKS5 proxies have their own app settings.
+On an Android phone, tablet or TV running Usque v0.4.1, **Settings → Per-app proxy** controls which apps use the device VPN. This choice is shared by your WARP accounts. Local HTTP and SOCKS5 proxies have their own app settings.
 
 ## Choose a mode
 
@@ -25,4 +25,4 @@ For example, to use the VPN only in your browser, choose **Proxy only selected a
 
 Open **Settings → Connection & protection → Open Always-on VPN settings** to check Android’s **Block connections without VPN** setting. While blocking is on, Android denies ordinary network access to every app outside the VPN. To keep blocking enabled and let a particular app connect, include it in **Proxy only selected apps**, or remove it from **Bypass selected apps**.
 
-To keep apps blocked even if the VPN process stops, enable both **Always-on VPN** and **Block connections without VPN** in Android. [Android installation and protection](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#keep-apps-blocked-when-the-vpn-ends)
+To keep apps blocked even if the VPN process stops, enable both **Always-on VPN** and **Block connections without VPN** in Android. [Android installation and protection](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/INSTALLATION.md#keep-apps-blocked-when-the-vpn-ends)

@@ -2,16 +2,18 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup) · **简体中文**
 
-Usque v0.4.0 支持 macOS 13 及更新版本。你可以用系统级 VPN 按分流规则接管流量，也可以让遵循 macOS 代理设置的应用使用系统代理，或只给单个应用设置本地代理。
+Usque v0.4.1 支持 macOS 13 及更新版本。你可以用系统级 VPN 按分流规则接管流量，也可以让遵循 macOS 代理设置的应用使用系统代理，或只给单个应用设置本地代理。
+
+> **从 v0.4.0 或更早版本升级？** 请先[备份旧版安装、用户数据和系统保护的凭据](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades-zh-CN#升级前先备份)。首次启动会将配置迁移到 schema 31，旧版无法读取。仅导出 `config.json` 无法完整恢复。
 
 ## 1. 下载安装
 
 1. 在 Mac 上打开苹果菜单，选择**关于本机**，查看使用的是 Apple 芯片还是 Intel 处理器。
-2. 打开 [v0.4.0 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.0)的 **Assets**，Apple 芯片下载 macos-arm64 DMG，Intel 处理器下载 macos-x86_64 DMG。
-3. 按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#verify-before-installing)核对文件和签名；有不一致时不要打开。
+2. 打开 [v0.4.1 下载页面](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.1)的 **Assets**，Apple 芯片下载 macos-arm64 DMG，Intel 处理器下载 macos-x86_64 DMG。
+3. 按[安装说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/INSTALLATION.md#verify-before-installing)核对文件和签名；有不一致时不要打开。
 4. 打开 DMG，将 Usque 拖到“应用程序”，然后从“应用程序”打开。
 
-DMG 使用项目的自签名证书，尚未经过 Apple 公证。请先核对文件和签名。如果 macOS 随后要求确认，可在系统设置中允许打开，系统安全功能保持开启即可。[核对 macOS 签名](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CODE_SIGNING.md#configure-and-verify-macos-release-signing)
+DMG 使用项目的自签名证书，尚未经过 Apple 公证。请先核对文件和签名。如果 macOS 随后要求确认，可在系统设置中允许打开，系统安全功能保持开启即可。[核对 macOS 签名](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/CODE_SIGNING.md#configure-and-verify-macos-release-signing)
 
 ## 2. 设置并连接
 

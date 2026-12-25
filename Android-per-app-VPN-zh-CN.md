@@ -2,7 +2,7 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN) · **简体中文**
 
-在装有 Usque v0.4.0 的 Android 手机、平板或电视上，打开 **设置 → 分应用代理**，可以选择哪些应用使用系统 VPN。这项选择由所有 WARP 账号共用。本地 HTTP 和 SOCKS5 代理仍由各应用自行设置。
+在装有 Usque v0.4.1 的 Android 手机、平板或电视上，打开 **设置 → 分应用代理**，可以选择哪些应用使用系统 VPN。这项选择由所有 WARP 账号共用。本地 HTTP 和 SOCKS5 代理仍由各应用自行设置。
 
 ## 选择模式
 
@@ -25,4 +25,4 @@
 
 打开 **设置 → 连接与保护 → 打开“始终开启的 VPN”设置**，查看 Android 的 **屏蔽未使用 VPN 的所有连接**。启用后，系统会阻止 VPN 以外的应用直接联网。如果希望保留系统保护，同时让某个应用联网，可以在 **仅代理选中的应用** 中勾选它，或从 **绕过选中的应用** 名单移除它。
 
-如果需要在 VPN 进程退出后仍然阻止应用联网，请同时启用 Android 的 **始终开启的 VPN** 和 **屏蔽未使用 VPN 的所有连接**。[Android 安装与断网保护](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#keep-apps-blocked-when-the-vpn-ends)
+如果需要在 VPN 进程退出后仍然阻止应用联网，请同时启用 Android 的 **始终开启的 VPN** 和 **屏蔽未使用 VPN 的所有连接**。[Android 安装与断网保护](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/INSTALLATION.md#keep-apps-blocked-when-the-vpn-ends)

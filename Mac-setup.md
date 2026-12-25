@@ -2,16 +2,18 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN)
 
-Usque v0.4.0 supports macOS 13 and later. Use system-wide VPN for traffic covered by your routing rules, the system proxy for apps that follow macOS proxy settings, or a local proxy for an individual app.
+Usque v0.4.1 supports macOS 13 and later. Use system-wide VPN for traffic covered by your routing rules, the system proxy for apps that follow macOS proxy settings, or a local proxy for an individual app.
+
+> **Upgrading from v0.4.0 or earlier?** [Back up before updating](https://github.com/GeorgeXie2333/usque-app/wiki/Troubleshooting-and-upgrades#back-up-before-updating). The first launch migrates settings to schema 31. Older versions cannot read them. Keep the old installation, user data and system-protected credentials. A `config.json` export alone cannot restore them.
 
 ## 1. Download and install
 
 1. Open Apple menu → **About This Mac** and check whether your Mac has Apple silicon or an Intel processor.
-2. Open **Assets** on the [v0.4.0 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.0). Download the macos-arm64 DMG for Apple silicon, or macos-x86_64 DMG for Intel.
-3. Follow the [installation instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/INSTALLATION.md#verify-before-installing) to verify the file and signature. Do not open it if they do not match.
+2. Open **Assets** on the [v0.4.1 downloads](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.4.1). Download the macos-arm64 DMG for Apple silicon, or macos-x86_64 DMG for Intel.
+3. Follow the [installation instructions](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/INSTALLATION.md#verify-before-installing) to verify the file and signature. Do not open it if they do not match.
 4. Open the DMG, drag Usque to Applications, then open it from Applications.
 
-The DMG uses the project’s self-signed certificate and has no Apple notarization. Verify the file and the project signer first. If macOS then asks for permission, use the confirmation in System Settings. Leave system security features enabled. [Verify the macOS signature](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CODE_SIGNING.md#configure-and-verify-macos-release-signing)
+The DMG uses the project’s self-signed certificate and has no Apple notarization. Verify the file and the project signer first. If macOS then asks for permission, use the confirmation in System Settings. Leave system security features enabled. [Verify the macOS signature](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/CODE_SIGNING.md#configure-and-verify-macos-release-signing)
 
 ## 2. Set up and connect
 

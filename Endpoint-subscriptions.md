@@ -2,7 +2,9 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Endpoint-subscriptions-zh-CN)
 
-An endpoint is the server address Usque contacts to reach WARP. In v0.4.0, you can save a list of these addresses, test them from your device and switch between them from Home.
+An endpoint is the server address Usque contacts to reach WARP. In v0.4.1, you can save a list of these addresses, test them from your device and switch between them from Home.
+
+To choose where traffic leaves WARP, use the [exit picker](https://github.com/GeorgeXie2333/usque-app/wiki/Choose-an-exit). A region’s temporary helper leaves your saved endpoint unchanged.
 
 ## Add your list
 
@@ -26,4 +28,4 @@ For example, a scene can use a subscription named *Office*. Switching between tw
 - **Refresh unavailable.** Wait for a connection or reconnection in progress to finish. Usque only refreshes when it can use an allowed network path. If a connected Mac using system VPN still shows this message, try after a normal disconnect once protection is cleared.
 - **Removed upstream.** The provider removed the endpoint from the latest list. Usque keeps the active address until you choose another. To return to your earlier endpoint settings, choose **Stop using subscription**.
 
-[Supported list formats and limits](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/ENDPOINT_SUBSCRIPTIONS.md)
+[Supported list formats and limits](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/ENDPOINT_SUBSCRIPTIONS.md)

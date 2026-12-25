@@ -2,13 +2,13 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) · **简体中文**
 
-本教程适用于 Usque v0.4.0。它使用你从 Proton 下载的 WireGuard 配置，让使用 Usque 的应用先经过 WARP，再尝试使用 Proton VPN。已有的直连规则和分应用选择仍会生效。
+本教程适用于 Usque v0.4.1。它使用你从 Proton 下载的 WireGuard 配置，让使用 Usque 的应用先经过 WARP，再尝试使用 Proton VPN。已有的直连规则和 Android 分应用选择仍会生效。
 
 ## 准备
 
 - 按[快速开始](https://github.com/GeorgeXie2333/usque-app/wiki/Quick-start-zh-CN)安装 Usque，设置 WARP 账号，并先确认普通连接可以使用。
 - 准备一个能够下载 WireGuard 配置的 Proton VPN 账号。可用节点取决于账号。
-- 如果下载的是 Proton 的 OpenVPN 文件，请在 **代理 → 链式代理 → OpenVPN** 中导入。下文步骤使用 WireGuard 的 `.conf` 文件。[链式代理说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CHAIN_PROXY.md)
+- 如果下载的是 Proton 的 OpenVPN 文件，请在 **代理 → 链式代理 → OpenVPN** 中导入。下文步骤使用 WireGuard 的 `.conf` 文件。[链式代理说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/CHAIN_PROXY.md)
 - 配置文件包含私钥，请妥善保管，不要发送给别人，也不要发布截图或完整文件。
 
 ## 1. 从 Proton 下载配置
@@ -38,6 +38,8 @@
 Mac 可以在安装后台服务后启用系统级 VPN，也可以为浏览器设置本地代理。Android 请确认测试用的浏览器走 VPN。如果使用 **绕过选中的应用**，请让这个浏览器保持未勾选。[Mac 入门](https://github.com/GeorgeXie2333/usque-app/wiki/Mac-setup-zh-CN) · [Android 分应用 VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Android-per-app-VPN-zh-CN)
 
 也可以在该浏览器中访问 [ip.me](https://ip.me) 查看这次请求对外显示的地址；该网站会收到请求。一次检查不能证明其他应用、DNS 或断网保护的情况。
+
+以后要再次使用这份配置，点击首页的出口，在**链式代理**中选择已保存的 WireGuard 配置。已连接时会立即重连。如果希望按城市浏览节点，可以在 Usque 中[登录 Proton VPN](https://github.com/GeorgeXie2333/usque-app/wiki/Native-Proton-VPN-zh-CN)。
 
 ## 连接不成功怎么办？
 

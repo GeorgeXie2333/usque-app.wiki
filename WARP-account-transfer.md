@@ -2,7 +2,7 @@
 
 [Guide home](https://github.com/GeorgeXie2333/usque-app/wiki/Home) · **English** · [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/WARP-account-transfer-zh-CN)
 
-Usque v0.4.0 can move a personal WARP account or an experimental Zero Trust account between devices. The same file also works with the upstream `usque` command-line app.
+Usque v0.4.1 can move a personal WARP account or an experimental Zero Trust account between devices. The same file also works with the upstream `usque` command-line app.
 
 ## Export from the device that has the account
 
@@ -26,4 +26,4 @@ If you want to choose a different WARP endpoint after importing, verify the acco
 - **Personal WARP.** If the file includes a custom endpoint, look in **Profiles → Scenes** for a scene named after the account and `config.json`. Select it to use those addresses. Importing leaves your current connection and shared endpoints in place. The standard addresses produce no extra scene. If the scene library is full, the account can still be imported.
 - **Zero Trust.** The imported pair becomes the registered addresses for that account. Usque clears its previous custom endpoint or subscription. Only import a file from a trusted source. If an organization device must be revoked, ask the administrator to remove it in the Zero Trust dashboard.
 
-[Account file format and import errors](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CONFIG_IMPORT_EXPORT.md)
+[Account file format and import errors](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/CONFIG_IMPORT_EXPORT.md)

@@ -2,7 +2,7 @@
 
 [使用指南首页](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN) · [English](https://github.com/GeorgeXie2333/usque-app/wiki/WARP-account-transfer) · **简体中文**
 
-在 Usque v0.4.0 中，可以把个人版 WARP 或实验性 Zero Trust 账号迁移到另一台设备。导出的文件也可以交给上游 `usque` 命令行工具使用。
+在 Usque v0.4.1 中，可以把个人版 WARP 或实验性 Zero Trust 账号迁移到另一台设备。导出的文件也可以交给上游 `usque` 命令行工具使用。
 
 ## 在原设备导出
 
@@ -26,4 +26,4 @@
 - **个人版 WARP**。如果文件带有自定义端点，请到 **配置 → 场景** 找到以账号名和 `config.json` 命名的场景，选用后才会使用这组地址。导入期间，当前连接和共享端点会继续使用原来的设置。文件使用标准地址时不会新增场景。场景库已满时，账号仍可导入。
 - **Zero Trust**。导入的两个地址会成为该账号登记的端点，原先给这个账号设置的自定义端点或订阅会清除。请确认文件来源可信。如果需要撤销组织设备的使用权，请管理员在 Zero Trust 后台移除设备。
 
-[账号文件格式与导入错误说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.0/docs/CONFIG_IMPORT_EXPORT.md)
+[账号文件格式与导入错误说明](https://github.com/GeorgeXie2333/usque-app/blob/v0.4.1/docs/CONFIG_IMPORT_EXPORT.md)
